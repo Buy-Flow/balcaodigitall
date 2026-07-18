@@ -118,7 +118,7 @@ export const Route = createFileRoute("/")({
 });
 
 
-function Content() {
+export function Content() {
   const [activeCat, setActiveCat] = useState("all");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
