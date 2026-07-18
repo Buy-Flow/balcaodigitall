@@ -502,11 +502,12 @@ export const siteSettingsQueryOptions = (storeId: string = MOTHER_STORE_ID) =>
       deliveryZone: parseDeliveryZone((data as Record<string, unknown>).delivery_zone_json),
     };
   },
-  staleTime: 0,
-});
+    staleTime: 0,
+  });
 
 export function useSiteSettings() {
-  return useQuery(siteSettingsQueryOptions);
+  const storeId = useStoreId();
+  return useQuery(siteSettingsQueryOptions(storeId));
 }
 
 export function useIsAdmin() {
