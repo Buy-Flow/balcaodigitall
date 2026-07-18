@@ -419,24 +419,13 @@ export const siteSettingsQueryOptions = (storeId: string = MOTHER_STORE_ID) =>
           whatsapp: STATIC_BRAND.whatsapp,
           whatsappDisplay: STATIC_BRAND.whatsappDisplay,
           mapsUrl: STATIC_BRAND.mapsUrl,
-    if (error) throw error;
-    if (!data) {
-      return {
-        name: STATIC_BRAND.name,
-        tagline: STATIC_BRAND.tagline,
-        city: STATIC_BRAND.city,
-        address: STATIC_BRAND.address,
-        hours: STATIC_BRAND.hours,
-        whatsapp: STATIC_BRAND.whatsapp,
-        whatsappDisplay: STATIC_BRAND.whatsappDisplay,
-        mapsUrl: STATIC_BRAND.mapsUrl,
-        mapEmbed: STATIC_BRAND.mapEmbed,
-        deliveryFee: STATIC_BRAND.deliveryFee,
-        logo: STATIC_BRAND.logo,
-        texture: STATIC_BRAND.texture,
-        ...DEFAULT_EXTRA,
-      };
-    }
+          mapEmbed: STATIC_BRAND.mapEmbed,
+          deliveryFee: STATIC_BRAND.deliveryFee,
+          logo: STATIC_BRAND.logo,
+          texture: STATIC_BRAND.texture,
+          ...DEFAULT_EXTRA,
+        };
+      }
     const rawHours = (data.hours_json as unknown) as DayHours[] | null;
     const rawMethods = (data.payment_methods as unknown) as string[] | null;
     const rawNewsIds = (data.news_product_ids as unknown) as string[] | null;
