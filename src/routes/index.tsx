@@ -82,10 +82,10 @@ export const Route = createFileRoute("/")({
         content:
           "Peça sorvetes, açaí e milk shakes da Quero Bis em Ouro Preto do Oeste. Monte seu açaí, personalize e receba em casa pelo WhatsApp.",
       },
-      { property: "og:title", content: "Quero Bis — Cardápio Digital" },
+      { property: "og:title", content: "Quero Bis — Sorveteria & Açaí | Cardápio Digital" },
       {
         property: "og:description",
-        content: "Sorvetes, açaí, taças e milk shakes. Peça pelo WhatsApp.",
+        content: "Peça sorvetes, açaí e milk shakes da Quero Bis em Ouro Preto do Oeste. Monte seu açaí, personalize e receba em casa pelo WhatsApp.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://querobis.lovable.app/" },
