@@ -10,7 +10,7 @@ export const Route = createFileRoute("/cadastrar-loja/novo")({
   ssr: false, // depende de sessão do usuário no browser
   head: () => ({
     meta: [
-      { title: "Nova loja — Passo 1: Identidade | Quero Bis" },
+      { title: "Nova loja — Passo 1: Identidade | Balcão Digital" },
       { name: "robots", content: "noindex" },
     ],
   }),
