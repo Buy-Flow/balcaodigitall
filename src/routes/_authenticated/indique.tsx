@@ -138,12 +138,12 @@ function IndiquePage() {
         (
           supabase.from as unknown as (t: string) => {
             select: (c: string) => {
-              eq: (a: string, b: number) => { maybeSingle: () => Promise<{ data: Settings | null }> };
+              eq: (a: string, b: string) => { maybeSingle: () => Promise<{ data: Settings | null }> };
             };
           }
         )("referral_settings")
           .select("*")
-          .eq("id", 1)
+          .eq("store_id", storeId)
           .maybeSingle(),
       ]);
       setCode(c);
