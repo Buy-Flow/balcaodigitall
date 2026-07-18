@@ -128,6 +128,7 @@ function calc(p: ProductRow, cfg: PricingConfig): Metrics {
 /* ---------------- Page ---------------- */
 
 function PrecificacaoPage() {
+  const storeId = useStoreId();
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [cfg, setCfg] = useState<PricingConfig>({
     card_fee: 3.5,
@@ -154,9 +155,16 @@ function PrecificacaoPage() {
         .select(
           "id,name,category,image_url,base_price,active,cost_price,packaging_cost,target_margin_pct",
         )
+        .eq("store_id", storeId)
         .order("category", { ascending: true })
         .order("name", { ascending: true }),
-      supabase.from("site_settings").select("id,pricing_card_fee_pct,pricing_tax_pct,pricing_platform_fee_pct,pricing_fixed_cost_monthly,pricing_expected_sales_monthly").eq("id", 1).maybeSingle(),
+      supabase
+        .from("site_settings")
+        .select(
+          "id,pricing_card_fee_pct,pricing_tax_pct,pricing_platform_fee_pct,pricing_fixed_cost_monthly,pricing_expected_sales_monthly",
+        )
+        .eq("store_id", storeId)
+        .maybeSingle(),
     ]);
     if (prodRes.error) toast.error("Erro ao carregar produtos: " + prodRes.error.message);
     else setProducts((prodRes.data ?? []) as ProductRow[]);
@@ -176,7 +184,8 @@ function PrecificacaoPage() {
 
   useEffect(() => {
     load();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storeId]);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
