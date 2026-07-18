@@ -122,8 +122,10 @@ function ProvaEntregaPage() {
     setSaving(true);
     const { error } = await supabase
       .from("proof_of_delivery_settings")
-      .update({ ...settings, updated_at: new Date().toISOString() } as any)
-      .eq("id", 1);
+      .upsert(
+        { ...settings, store_id: storeId, updated_at: new Date().toISOString() } as any,
+        { onConflict: "store_id" },
+      );
     setSaving(false);
     if (error) toast.error(error.message);
     else toast.success("Configurações salvas");
