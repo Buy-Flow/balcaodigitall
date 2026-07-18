@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { confirmDialog } from "@/lib/confirm";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { toast } from "sonner";
 import {
@@ -73,6 +74,7 @@ type Stats = {
 };
 
 function ProvaEntregaPage() {
+  const storeId = useStoreId();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [saving, setSaving] = useState(false);
   const [stats, setStats] = useState<Stats | null>(null);
@@ -87,7 +89,7 @@ function ProvaEntregaPage() {
   const load = useCallback(async () => {
     setLoadingList(true);
     const [{ data: s }, { data: st }, { data: pr }] = await Promise.all([
-      supabase.from("proof_of_delivery_settings").select("*").eq("id", 1).maybeSingle(),
+      supabase.from("proof_of_delivery_settings").select("*").eq("store_id", storeId).maybeSingle(),
       supabase.rpc("get_proof_of_delivery_stats", { _days: days } as any),
       supabase.rpc("list_delivery_proofs", { _limit: 120, _offset: 0, _only_skipped: onlySkipped } as any),
     ]);
@@ -120,8 +122,10 @@ function ProvaEntregaPage() {
     setSaving(true);
     const { error } = await supabase
       .from("proof_of_delivery_settings")
-      .update({ ...settings, updated_at: new Date().toISOString() } as any)
-      .eq("id", 1);
+      .upsert(
+        { ...settings, store_id: storeId, updated_at: new Date().toISOString() } as any,
+        { onConflict: "store_id" },
+      );
     setSaving(false);
     if (error) toast.error(error.message);
     else toast.success("Configurações salvas");

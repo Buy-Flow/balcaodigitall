@@ -22,6 +22,7 @@ import {
   Info,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { brl } from "@/lib/cart-context";
@@ -132,6 +133,7 @@ function itemRevenue(it: OrderItemRow) {
 /* ---------------- Page ---------------- */
 
 function LucratividadePage() {
+  const storeId = useStoreId();
   const [period, setPeriod] = useState<PeriodKey>("30d");
   const [loading, setLoading] = useState(true);
   const [firstDate, setFirstDate] = useState<Date | null>(null);
@@ -185,7 +187,7 @@ function LucratividadePage() {
           supabase
             .from("products")
             .select("id,name,category,image_url,base_price,cost_price,packaging_cost"),
-          supabase.from("site_settings").select("id,pricing_card_fee_pct,pricing_tax_pct,pricing_platform_fee_pct,pricing_fixed_cost_monthly").eq("id", 1).maybeSingle(),
+          supabase.from("site_settings").select("id,pricing_card_fee_pct,pricing_tax_pct,pricing_platform_fee_pct,pricing_fixed_cost_monthly").eq("store_id", storeId).maybeSingle(),
         ]);
         if (cancel) return;
         if (curOrd.error) throw curOrd.error;

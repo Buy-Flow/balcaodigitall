@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 
 export type SlaMode = "fixed" | "historical";
 export type OrderMode = "entrega" | "retirada" | "mesa" | string;
@@ -149,6 +150,7 @@ export function computeSla(
 }
 
 export function useSlaSettings() {
+  const storeId = useStoreId();
   const [settings, setSettings] = useState<SlaSettings>(DEFAULT_SLA);
   const [history, setHistory] = useState<Record<string, SlaHistoryRow> | null>(null);
   const [loading, setLoading] = useState(true);
@@ -156,7 +158,7 @@ export function useSlaSettings() {
   useEffect(() => {
     let alive = true;
     const load = async () => {
-      const { data } = await supabase.from("sla_settings").select("*").eq("id", 1).maybeSingle();
+      const { data } = await supabase.from("sla_settings").select("*").eq("store_id", storeId).maybeSingle();
       if (alive && data) setSettings({ ...DEFAULT_SLA, ...(data as any) });
       const { data: h } = await supabase.rpc("get_sla_history", {
         lookback_days: (data as any)?.historical_lookback_days ?? 30,
@@ -177,7 +179,7 @@ export function useSlaSettings() {
       alive = false;
       supabase.removeChannel(ch);
     };
-  }, []);
+  }, [storeId]);
 
   return { settings, history, loading };
 }

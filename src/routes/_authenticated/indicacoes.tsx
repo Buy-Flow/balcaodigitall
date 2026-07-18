@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -83,6 +84,7 @@ const selectClass =
   "w-full h-10 rounded-md bg-white/5 border border-white/15 text-white px-3 text-sm focus:outline-none focus:border-fuchsia-400";
 
 function IndicacoesAdmin() {
+  const storeId = useStoreId();
   const [s, setS] = useState<Settings | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
   const [saving, setSaving] = useState(false);
@@ -90,11 +92,11 @@ function IndicacoesAdmin() {
 
   const load = async () => {
     const [cfg, list] = await Promise.all([
-      (supabase.from as unknown as (t: string) => { select: (c: string) => { eq: (a: string, b: number) => { maybeSingle: () => Promise<{ data: Settings | null }> } } })(
+      (supabase.from as unknown as (t: string) => { select: (c: string) => { eq: (a: string, b: string) => { maybeSingle: () => Promise<{ data: Settings | null }> } } })(
         "referral_settings",
       )
         .select("*")
-        .eq("id", 1)
+        .eq("store_id", storeId)
         .maybeSingle(),
       sb.rpc("admin_list_referrals", { _limit: 200 }),
     ]);

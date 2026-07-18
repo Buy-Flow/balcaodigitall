@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { optimizeRoute, type OptimizeResult } from "@/lib/route-optimization.functions";
 import {
   Save, Loader2, Route as RouteIcon, Zap, Bike, MapPin, Navigation,
@@ -71,6 +72,7 @@ const DEFAULT_SETTINGS: Settings = {
 };
 
 function RotasPage() {
+  const storeId = useStoreId();
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -85,7 +87,7 @@ function RotasPage() {
     const { data: s } = await supabase
       .from("route_optimization_settings")
       .select("*")
-      .eq("id", 1)
+      .eq("store_id", storeId)
       .maybeSingle();
     if (s) setSettings({ ...DEFAULT_SETTINGS, ...(s as any) });
 
@@ -134,22 +136,25 @@ function RotasPage() {
     setSaving(true);
     const { error } = await supabase
       .from("route_optimization_settings")
-      .update({
-        enabled: settings.enabled,
-        min_stops: settings.min_stops,
-        max_stops: settings.max_stops,
-        provider: settings.provider,
-        travel_mode: settings.travel_mode,
-        traffic_mode: settings.traffic_mode,
-        avoid_tolls: settings.avoid_tolls,
-        avoid_highways: settings.avoid_highways,
-        avoid_ferries: settings.avoid_ferries,
-        return_to_store: settings.return_to_store,
-        auto_optimize: settings.auto_optimize,
-        notify_courier: settings.notify_courier,
-        extra_time_per_stop_min: settings.extra_time_per_stop_min,
-      })
-      .eq("id", 1);
+      .upsert(
+        {
+          store_id: storeId,
+          enabled: settings.enabled,
+          min_stops: settings.min_stops,
+          max_stops: settings.max_stops,
+          provider: settings.provider,
+          travel_mode: settings.travel_mode,
+          traffic_mode: settings.traffic_mode,
+          avoid_tolls: settings.avoid_tolls,
+          avoid_highways: settings.avoid_highways,
+          avoid_ferries: settings.avoid_ferries,
+          return_to_store: settings.return_to_store,
+          auto_optimize: settings.auto_optimize,
+          notify_courier: settings.notify_courier,
+          extra_time_per_stop_min: settings.extra_time_per_stop_min,
+        },
+        { onConflict: "store_id" },
+      );
     setSaving(false);
     if (error) return toast.error("Erro ao salvar: " + error.message);
     toast.success("Configurações salvas");

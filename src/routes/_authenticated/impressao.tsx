@@ -21,6 +21,7 @@ import {
   FileText,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/impressao")({
@@ -138,6 +139,7 @@ const KIND_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 function PrintCenterPage() {
+  const storeId = useStoreId();
   const [settings, setSettings] = useState<PrintSettings | null>(null);
   const [site, setSite] = useState<SiteSettings | null>(null);
   const [orders, setOrders] = useState<OrderRow[]>([]);
@@ -156,10 +158,11 @@ function PrintCenterPage() {
   const load = async () => {
     setLoading(true);
     const [ps, ss, ord, jb, pr] = await Promise.all([
-      supabase.from("print_settings").select("*").eq("id", 1).maybeSingle(),
+      supabase.from("print_settings").select("*").eq("store_id", storeId).maybeSingle(),
       supabase
         .from("site_settings")
         .select("name,address,city,whatsapp,whatsapp_display,logo_url")
+        .eq("store_id", storeId)
         .maybeSingle(),
       supabase
         .from("orders")
@@ -383,7 +386,9 @@ function PrintCenterPage() {
     setSaving(true);
     const { id, ...rest } = settings;
     void id;
-    const { error } = await supabase.from("print_settings").update(rest).eq("id", 1);
+    const { error } = await supabase
+      .from("print_settings")
+      .upsert({ ...rest, store_id: storeId }, { onConflict: "store_id" });
     setSaving(false);
     if (error) return toast.error(error.message);
     toast.success("Configurações salvas");

@@ -193,7 +193,7 @@ export async function fetchGlobal(): Promise<SoundGlobalSettings> {
   const { data } = await supabase
     .from("sound_alert_settings" as never)
     .select("*")
-    .eq("id", 1)
+    .limit(1)
     .maybeSingle();
   if (!data) return DEFAULT_GLOBAL;
   const row = data as unknown as SoundGlobalSettings;

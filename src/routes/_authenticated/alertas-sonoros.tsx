@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import {
   fetchAlerts,
   fetchGlobal,
@@ -72,6 +73,7 @@ const ACCENT: Record<string, string> = {
 };
 
 function AlertasSonorosPage() {
+  const storeId = useStoreId();
   const [alerts, setAlerts] = useState<SoundAlert[]>([]);
   const [global, setGlobal] = useState<SoundGlobalSettings | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
@@ -121,15 +123,15 @@ function AlertasSonorosPage() {
     setSaving("__global__");
     const { error } = await supabase
       .from("sound_alert_settings" as never)
-      .update({
+      .upsert({
+        store_id: storeId,
         enabled: global.enabled,
         master_volume: global.master_volume,
         quiet_hours_enabled: global.quiet_hours_enabled,
         quiet_start: global.quiet_start,
         quiet_end: global.quiet_end,
         late_after_minutes: global.late_after_minutes,
-      } as never)
-      .eq("id" as never, 1);
+      } as never, { onConflict: "store_id" } as never);
     setSaving(null);
     if (error) toast.error("Erro ao salvar", { description: error.message });
     else toast.success("Configuração global salva");

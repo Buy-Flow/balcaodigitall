@@ -3,6 +3,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { getCurrentStoreId } from "./tenant.server";
 
 const SettingsPatch = z.object({
   enabled: z.boolean().optional(),
@@ -51,8 +52,9 @@ export const getDailyInsightSettings = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     await assertAdminOrManager(context.supabase, context.userId);
+    const storeId = await getCurrentStoreId(context.supabase);
     const { data, error } = await context.supabase
-      .from("daily_insight_settings").select("*").eq("id", 1).maybeSingle();
+      .from("daily_insight_settings").select("*").eq("store_id", storeId).maybeSingle();
     if (error) throw new Error(error.message);
     return data;
   });
@@ -62,11 +64,12 @@ export const updateDailyInsightSettings = createServerFn({ method: "POST" })
   .inputValidator((raw: unknown) => SettingsPatch.parse(raw))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
+    const storeId = await getCurrentStoreId(context.supabase);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("daily_insight_settings")
       .update({ ...data, updated_at: new Date().toISOString() })
-      .eq("id", 1).select("*").single();
+      .eq("store_id", storeId).select("*").single();
     if (error) throw new Error(error.message);
     return row;
   });

@@ -78,7 +78,7 @@ export function DeliveryProofDialog({
       const { data } = await supabase
         .from("proof_of_delivery_settings")
         .select("*")
-        .eq("id", 1)
+        .limit(1)
         .maybeSingle();
       if (data) setSettings(data as any);
     })();

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { getMyReferralCode } from "@/lib/referral";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -120,6 +121,7 @@ function Section({
 }
 
 function IndiquePage() {
+  const storeId = useStoreId();
   const [code, setCode] = useState<string | null>(null);
   const [refs, setRefs] = useState<Referral[]>([]);
   const [settings, setSettings] = useState<Settings | null>(null);
@@ -136,12 +138,12 @@ function IndiquePage() {
         (
           supabase.from as unknown as (t: string) => {
             select: (c: string) => {
-              eq: (a: string, b: number) => { maybeSingle: () => Promise<{ data: Settings | null }> };
+              eq: (a: string, b: string) => { maybeSingle: () => Promise<{ data: Settings | null }> };
             };
           }
         )("referral_settings")
           .select("*")
-          .eq("id", 1)
+          .eq("store_id", storeId)
           .maybeSingle(),
       ]);
       setCode(c);

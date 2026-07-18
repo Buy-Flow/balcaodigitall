@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { confirmDialog } from "@/lib/confirm";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { getPrepPlan, type PrepPlan } from "@/lib/prep-forecast.functions";
 import { useServerFn } from "@tanstack/react-start";
@@ -57,6 +58,7 @@ type ProductRow = {
 };
 
 function PrePreparoPage() {
+  const storeId = useStoreId();
   const [tab, setTab] = useState<"plan" | "products" | "settings">("plan");
   const [settings, setSettings] = useState<Settings | null>(null);
   const [savingSettings, setSavingSettings] = useState(false);
@@ -72,10 +74,10 @@ function PrePreparoPage() {
     const { data } = await supabase
       .from("prep_forecast_settings")
       .select("*")
-      .eq("id", 1)
+      .eq("store_id", storeId)
       .maybeSingle();
     if (data) setSettings(data as any);
-  }, []);
+  }, [storeId]);
 
   const loadProducts = useCallback(async () => {
     const { data } = await supabase
@@ -126,8 +128,7 @@ function PrePreparoPage() {
     setSavingSettings(true);
     const { error } = await supabase
       .from("prep_forecast_settings")
-      .update(settings as any)
-      .eq("id", 1);
+      .upsert({ ...(settings as any), store_id: storeId }, { onConflict: "store_id" });
     setSavingSettings(false);
     if (error) toast.error(error.message);
     else toast.success("Configurações salvas");
