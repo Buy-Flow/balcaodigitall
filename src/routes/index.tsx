@@ -69,9 +69,9 @@ export const Route = createFileRoute("/")({
     // Dispara o pré-aquecimento SEM bloquear a navegação: o Router mostra a
     // rota imediatamente e o React Query resolve as consultas em paralelo,
     // evitando a "piscada" e o topo duplicado durante a espera do loader.
-    void context.queryClient.prefetchQuery(productsQueryOptions);
-    void context.queryClient.prefetchQuery(categoriesQueryOptions);
-    void context.queryClient.prefetchQuery(siteSettingsQueryOptions);
+    void context.queryClient.prefetchQuery(productsQueryOptions());
+    void context.queryClient.prefetchQuery(categoriesQueryOptions());
+    void context.queryClient.prefetchQuery(siteSettingsQueryOptions());
   },
 
   head: () => ({
@@ -118,7 +118,7 @@ export const Route = createFileRoute("/")({
 });
 
 
-function Content() {
+export function Content() {
   const [activeCat, setActiveCat] = useState("all");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);

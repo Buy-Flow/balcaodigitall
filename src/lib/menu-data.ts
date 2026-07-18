@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient, queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { uid } from "@/lib/uid";
+import { MOTHER_STORE_ID, useStoreId } from "@/lib/store-context";
 import {
   PRODUCTS as STATIC_PRODUCTS,
   CATEGORIES as STATIC_CATEGORIES,
@@ -233,33 +234,38 @@ function normalizeOptionGroups(raw: unknown): OptionGroup[] | undefined {
   });
 }
 
-export const productsQueryOptions = queryOptions({
-  queryKey: ["products"],
-  queryFn: async () => {
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .eq("active", true)
-      .order("sort_order", { ascending: true })
-      .order("name", { ascending: true });
-    if (error) throw error;
-    if (!data || data.length === 0) return STATIC_PRODUCTS;
-    return data.map((r) => rowToProduct(r as Record<string, unknown>));
-  },
-  staleTime: 60_000,
-});
-
-export function useProducts() {
-  return useQuery(productsQueryOptions);
-}
-
-export function useAllProducts() {
-  return useQuery({
-    queryKey: ["products", "all"],
+export const productsQueryOptions = (storeId: string = MOTHER_STORE_ID) =>
+  queryOptions({
+    queryKey: ["products", storeId],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("products")
         .select("*")
+        .eq("store_id", storeId)
+        .eq("active", true)
+        .order("sort_order", { ascending: true })
+        .order("name", { ascending: true });
+      if (error) throw error;
+      if (!data || data.length === 0) return storeId === MOTHER_STORE_ID ? STATIC_PRODUCTS : [];
+      return data.map((r) => rowToProduct(r as Record<string, unknown>));
+    },
+    staleTime: 60_000,
+  });
+
+export function useProducts() {
+  const storeId = useStoreId();
+  return useQuery(productsQueryOptions(storeId));
+}
+
+export function useAllProducts() {
+  const storeId = useStoreId();
+  return useQuery({
+    queryKey: ["products", storeId, "all"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .eq("store_id", storeId)
         .order("sort_order", { ascending: true })
         .order("name", { ascending: true });
       if (error) throw error;
@@ -268,29 +274,32 @@ export function useAllProducts() {
   });
 }
 
-export const categoriesQueryOptions = queryOptions({
-  queryKey: ["categories"],
-  queryFn: async () => {
-    const { data, error } = await supabase
-      .from("categories")
-      .select("*")
-      .eq("active", true)
-      .order("sort_order", { ascending: true });
-    if (error) throw error;
-    const rows =
-      data && data.length > 0
-        ? data.map((r) => rowToCategory(r as Record<string, unknown>))
-        : STATIC_CATEGORIES.filter((c) => c.id !== "all");
-    return [
-      { id: "all", name: "Tudo", emoji: "✨", image: getStaticCategoryImage("all") || rows[0]?.image || "" } as Category,
-      ...rows,
-    ];
-  },
-  staleTime: 60_000,
-});
+export const categoriesQueryOptions = (storeId: string = MOTHER_STORE_ID) =>
+  queryOptions({
+    queryKey: ["categories", storeId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("categories")
+        .select("*")
+        .eq("store_id", storeId)
+        .eq("active", true)
+        .order("sort_order", { ascending: true });
+      if (error) throw error;
+      const rows =
+        data && data.length > 0
+          ? data.map((r) => rowToCategory(r as Record<string, unknown>))
+          : (storeId === MOTHER_STORE_ID ? STATIC_CATEGORIES.filter((c) => c.id !== "all") : []);
+      return [
+        { id: "all", name: "Tudo", emoji: "✨", image: getStaticCategoryImage("all") || rows[0]?.image || "" } as Category,
+        ...rows,
+      ];
+    },
+    staleTime: 60_000,
+  });
 
 export function useCategories() {
-  return useQuery(categoriesQueryOptions);
+  const storeId = useStoreId();
+  return useQuery(categoriesQueryOptions(storeId));
 }
 
 export const DEFAULT_HOURS: DayHours[] = [
@@ -392,30 +401,31 @@ function parseHeroImages(raw: unknown): HeroImagesConfig {
 
 
 
-export const siteSettingsQueryOptions = queryOptions({
-  queryKey: ["site_settings"],
-  queryFn: async (): Promise<SiteSettings> => {
-    // site_settings_public is a view that excludes the admin-only pix_key column.
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase.from("site_settings_public" as any) as any).select("*").eq("id", 1).maybeSingle();
-    if (error) throw error;
-    if (!data) {
-      return {
-        name: STATIC_BRAND.name,
-        tagline: STATIC_BRAND.tagline,
-        city: STATIC_BRAND.city,
-        address: STATIC_BRAND.address,
-        hours: STATIC_BRAND.hours,
-        whatsapp: STATIC_BRAND.whatsapp,
-        whatsappDisplay: STATIC_BRAND.whatsappDisplay,
-        mapsUrl: STATIC_BRAND.mapsUrl,
-        mapEmbed: STATIC_BRAND.mapEmbed,
-        deliveryFee: STATIC_BRAND.deliveryFee,
-        logo: STATIC_BRAND.logo,
-        texture: STATIC_BRAND.texture,
-        ...DEFAULT_EXTRA,
-      };
-    }
+export const siteSettingsQueryOptions = (storeId: string = MOTHER_STORE_ID) =>
+  queryOptions({
+    queryKey: ["site_settings", storeId],
+    queryFn: async (): Promise<SiteSettings> => {
+      // site_settings_public is a view that excludes the admin-only pix_key column.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data, error } = await (supabase.from("site_settings_public" as any) as any).select("*").eq("store_id", storeId).maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        return {
+          name: STATIC_BRAND.name,
+          tagline: STATIC_BRAND.tagline,
+          city: STATIC_BRAND.city,
+          address: STATIC_BRAND.address,
+          hours: STATIC_BRAND.hours,
+          whatsapp: STATIC_BRAND.whatsapp,
+          whatsappDisplay: STATIC_BRAND.whatsappDisplay,
+          mapsUrl: STATIC_BRAND.mapsUrl,
+          mapEmbed: STATIC_BRAND.mapEmbed,
+          deliveryFee: STATIC_BRAND.deliveryFee,
+          logo: STATIC_BRAND.logo,
+          texture: STATIC_BRAND.texture,
+          ...DEFAULT_EXTRA,
+        };
+      }
     const rawHours = (data.hours_json as unknown) as DayHours[] | null;
     const rawMethods = (data.payment_methods as unknown) as string[] | null;
     const rawNewsIds = (data.news_product_ids as unknown) as string[] | null;
@@ -492,11 +502,12 @@ export const siteSettingsQueryOptions = queryOptions({
       deliveryZone: parseDeliveryZone((data as Record<string, unknown>).delivery_zone_json),
     };
   },
-  staleTime: 0,
-});
+    staleTime: 0,
+  });
 
 export function useSiteSettings() {
-  return useQuery(siteSettingsQueryOptions);
+  const storeId = useStoreId();
+  return useQuery(siteSettingsQueryOptions(storeId));
 }
 
 export function useIsAdmin() {
@@ -897,7 +908,7 @@ export function useUpdateSettings() {
       if (pixErr) throw pixErr;
     },
     onSuccess: (_data, settings) => {
-      qc.setQueryData(siteSettingsQueryOptions.queryKey, settings);
+      qc.setQueryData(siteSettingsQueryOptions(MOTHER_STORE_ID).queryKey, settings);
       invalidate();
     },
   });
