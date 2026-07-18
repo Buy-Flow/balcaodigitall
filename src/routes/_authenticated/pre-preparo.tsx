@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { confirmDialog } from "@/lib/confirm";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { getPrepPlan, type PrepPlan } from "@/lib/prep-forecast.functions";
 import { useServerFn } from "@tanstack/react-start";
