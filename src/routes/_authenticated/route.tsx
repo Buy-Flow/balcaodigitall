@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { ProfileCompletionBanner } from "@/components/ProfileCompletionBanner";
+import { AdminStoreProvider } from "@/lib/store-context";
 import {
   isAdminRoute,
   usePermissions,
@@ -54,9 +55,11 @@ function AuthenticatedLayout() {
       );
     }
     return (
-      <AdminShell>
-        <Outlet />
-      </AdminShell>
+      <AdminStoreProvider>
+        <AdminShell>
+          <Outlet />
+        </AdminShell>
+      </AdminStoreProvider>
     );
   }
   return (
