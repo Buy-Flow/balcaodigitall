@@ -77,7 +77,7 @@ function CadastrarLojaLanding() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <Link to="/" className="flex items-center gap-2 text-lg font-bold">
             <Sparkles className="h-5 w-5 text-neon-pink" />
-            <span>Quero Bis</span>
+            <span>Balcão Digital</span>
           </Link>
           <Link
             to="/auth"
