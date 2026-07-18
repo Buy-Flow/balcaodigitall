@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "6d0c9046-8705-4127-8387-d0f407874e55",
-  "project_id": "0c506810-a7a5-4b15-8b02-91d9d9dde920",
-  "url": "/__l5e/assets-v1/6d0c9046-8705-4127-8387-d0f407874e55/category-taca.png",
-  "r2_key": "a/v1/0c506810-a7a5-4b15-8b02-91d9d9dde920/6d0c9046-8705-4127-8387-d0f407874e55/category-taca.png",
-  "original_filename": "category-taca.png",
-  "size": 298083,
   "content_type": "image/png",
-  "created_at": "2026-07-10T20:27:15Z"
+  "created_at": "2026-07-10T20:27:15Z",
+  "original_filename": "category-taca.png",
+  "project_id": "8fc2b661-31a8-4999-ada5-5dc822abcc9f",
+  "r2_key": "a/v1/8fc2b661-31a8-4999-ada5-5dc822abcc9f/6d0c9046-8705-4127-8387-d0f407874e55/category-taca.png",
+  "size": 298083,
+  "url": "/__l5e/assets-v1/6d0c9046-8705-4127-8387-d0f407874e55/category-taca.png",
+  "version": 1
 }
