@@ -208,13 +208,7 @@ function WizardPasso2() {
       return;
     }
     setSubmitting(true);
-    // Micro-passo 2: apenas persiste. Passo 3 virá no próximo micro-passo.
-    window.setTimeout(() => {
-      setSubmitting(false);
-      alert(
-        "Passo 2 salvo com sucesso.\n\nO Passo 3 (plano) será construído no próximo micro-passo do protocolo.",
-      );
-    }, 300);
+    navigate({ to: "/cadastrar-loja/novo/passo-3" });
   };
 
   if (!authChecked || !step1Ok) {

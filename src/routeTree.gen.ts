@@ -78,6 +78,7 @@ import { Route as AuthenticatedAnaliseConcorrentesRouteImport } from './routes/_
 import { Route as AuthenticatedAlertasSonorosRouteImport } from './routes/_authenticated/alertas-sonoros'
 import { Route as AuthenticatedAiGrowthRouteImport } from './routes/_authenticated/ai-growth'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as CadastrarLojaNovoPasso3RouteImport } from './routes/cadastrar-loja.novo.passo-3'
 import { Route as CadastrarLojaNovoPasso2RouteImport } from './routes/cadastrar-loja.novo.passo-2'
 import { Route as ApiPublicWinbackCronRouteImport } from './routes/api/public/winback-cron'
 import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/public/whatsapp-webhook'
@@ -450,6 +451,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const CadastrarLojaNovoPasso3Route = CadastrarLojaNovoPasso3RouteImport.update({
+  id: '/passo-3',
+  path: '/passo-3',
+  getParentRoute: () => CadastrarLojaNovoRoute,
+} as any)
 const CadastrarLojaNovoPasso2Route = CadastrarLojaNovoPasso2RouteImport.update({
   id: '/passo-2',
   path: '/passo-2',
@@ -601,6 +607,7 @@ export interface FileRoutesByFullPath {
   '/api/public/whatsapp-webhook': typeof ApiPublicWhatsappWebhookRouteWithChildren
   '/api/public/winback-cron': typeof ApiPublicWinbackCronRoute
   '/cadastrar-loja/novo/passo-2': typeof CadastrarLojaNovoPasso2Route
+  '/cadastrar-loja/novo/passo-3': typeof CadastrarLojaNovoPasso3Route
   '/api/public/webhook/asaas': typeof ApiPublicWebhookAsaasRoute
   '/api/public/whatsapp-webhook/$event': typeof ApiPublicWhatsappWebhookEventRoute
 }
@@ -684,6 +691,7 @@ export interface FileRoutesByTo {
   '/api/public/whatsapp-webhook': typeof ApiPublicWhatsappWebhookRouteWithChildren
   '/api/public/winback-cron': typeof ApiPublicWinbackCronRoute
   '/cadastrar-loja/novo/passo-2': typeof CadastrarLojaNovoPasso2Route
+  '/cadastrar-loja/novo/passo-3': typeof CadastrarLojaNovoPasso3Route
   '/api/public/webhook/asaas': typeof ApiPublicWebhookAsaasRoute
   '/api/public/whatsapp-webhook/$event': typeof ApiPublicWhatsappWebhookEventRoute
 }
@@ -769,6 +777,7 @@ export interface FileRoutesById {
   '/api/public/whatsapp-webhook': typeof ApiPublicWhatsappWebhookRouteWithChildren
   '/api/public/winback-cron': typeof ApiPublicWinbackCronRoute
   '/cadastrar-loja/novo/passo-2': typeof CadastrarLojaNovoPasso2Route
+  '/cadastrar-loja/novo/passo-3': typeof CadastrarLojaNovoPasso3Route
   '/api/public/webhook/asaas': typeof ApiPublicWebhookAsaasRoute
   '/api/public/whatsapp-webhook/$event': typeof ApiPublicWhatsappWebhookEventRoute
 }
@@ -854,6 +863,7 @@ export interface FileRouteTypes {
     | '/api/public/whatsapp-webhook'
     | '/api/public/winback-cron'
     | '/cadastrar-loja/novo/passo-2'
+    | '/cadastrar-loja/novo/passo-3'
     | '/api/public/webhook/asaas'
     | '/api/public/whatsapp-webhook/$event'
   fileRoutesByTo: FileRoutesByTo
@@ -937,6 +947,7 @@ export interface FileRouteTypes {
     | '/api/public/whatsapp-webhook'
     | '/api/public/winback-cron'
     | '/cadastrar-loja/novo/passo-2'
+    | '/cadastrar-loja/novo/passo-3'
     | '/api/public/webhook/asaas'
     | '/api/public/whatsapp-webhook/$event'
   id:
@@ -1021,6 +1032,7 @@ export interface FileRouteTypes {
     | '/api/public/whatsapp-webhook'
     | '/api/public/winback-cron'
     | '/cadastrar-loja/novo/passo-2'
+    | '/cadastrar-loja/novo/passo-3'
     | '/api/public/webhook/asaas'
     | '/api/public/whatsapp-webhook/$event'
   fileRoutesById: FileRoutesById
@@ -1544,6 +1556,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/cadastrar-loja/novo/passo-3': {
+      id: '/cadastrar-loja/novo/passo-3'
+      path: '/passo-3'
+      fullPath: '/cadastrar-loja/novo/passo-3'
+      preLoaderRoute: typeof CadastrarLojaNovoPasso3RouteImport
+      parentRoute: typeof CadastrarLojaNovoRoute
+    }
     '/cadastrar-loja/novo/passo-2': {
       id: '/cadastrar-loja/novo/passo-2'
       path: '/passo-2'
@@ -1745,10 +1764,12 @@ const AuthenticatedRouteRouteWithChildren =
 
 interface CadastrarLojaNovoRouteChildren {
   CadastrarLojaNovoPasso2Route: typeof CadastrarLojaNovoPasso2Route
+  CadastrarLojaNovoPasso3Route: typeof CadastrarLojaNovoPasso3Route
 }
 
 const CadastrarLojaNovoRouteChildren: CadastrarLojaNovoRouteChildren = {
   CadastrarLojaNovoPasso2Route: CadastrarLojaNovoPasso2Route,
+  CadastrarLojaNovoPasso3Route: CadastrarLojaNovoPasso3Route,
 }
 
 const CadastrarLojaNovoRouteWithChildren =
