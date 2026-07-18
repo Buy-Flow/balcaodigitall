@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { confirmDialog } from "@/lib/confirm";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { toast } from "sonner";
 import {
