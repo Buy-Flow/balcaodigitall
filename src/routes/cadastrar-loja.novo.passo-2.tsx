@@ -271,7 +271,7 @@ function WizardPasso2() {
           {/* WhatsApp */}
           <div>
             <label htmlFor="wpp" className="mb-1.5 block text-sm font-medium">
-              WhatsApp <span className="text-neon-pink">*</span>
+              WhatsApp de contato <span className="text-neon-pink">*</span>
             </label>
             <input
               id="wpp"
