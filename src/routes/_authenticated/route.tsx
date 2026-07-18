@@ -55,9 +55,11 @@ function AuthenticatedLayout() {
       );
     }
     return (
-      <AdminShell>
-        <Outlet />
-      </AdminShell>
+      <AdminStoreProvider>
+        <AdminShell>
+          <Outlet />
+        </AdminShell>
+      </AdminStoreProvider>
     );
   }
   return (
