@@ -87,7 +87,7 @@ function RotasPage() {
     const { data: s } = await supabase
       .from("route_optimization_settings")
       .select("*")
-      .eq("id", 1)
+      .eq("store_id", storeId)
       .maybeSingle();
     if (s) setSettings({ ...DEFAULT_SETTINGS, ...(s as any) });
 
