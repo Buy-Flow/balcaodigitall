@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { brl } from "@/lib/cart-context";
@@ -127,6 +128,7 @@ function calc(p: ProductRow, cfg: PricingConfig): Metrics {
 /* ---------------- Page ---------------- */
 
 function PrecificacaoPage() {
+  const storeId = useStoreId();
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [cfg, setCfg] = useState<PricingConfig>({
     card_fee: 3.5,
@@ -153,9 +155,16 @@ function PrecificacaoPage() {
         .select(
           "id,name,category,image_url,base_price,active,cost_price,packaging_cost,target_margin_pct",
         )
+        .eq("store_id", storeId)
         .order("category", { ascending: true })
         .order("name", { ascending: true }),
-      supabase.from("site_settings").select("id,pricing_card_fee_pct,pricing_tax_pct,pricing_platform_fee_pct,pricing_fixed_cost_monthly,pricing_expected_sales_monthly").eq("id", 1).maybeSingle(),
+      supabase
+        .from("site_settings")
+        .select(
+          "id,pricing_card_fee_pct,pricing_tax_pct,pricing_platform_fee_pct,pricing_fixed_cost_monthly,pricing_expected_sales_monthly",
+        )
+        .eq("store_id", storeId)
+        .maybeSingle(),
     ]);
     if (prodRes.error) toast.error("Erro ao carregar produtos: " + prodRes.error.message);
     else setProducts((prodRes.data ?? []) as ProductRow[]);
@@ -175,7 +184,8 @@ function PrecificacaoPage() {
 
   useEffect(() => {
     load();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storeId]);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -273,11 +283,7 @@ function PrecificacaoPage() {
 
   const saveConfig = async () => {
     setSavingCfg(true);
-    const { error } = await (supabase as unknown as {
-      from: (t: string) => {
-        update: (v: Record<string, number>) => { eq: (c: string, v: number) => Promise<{ error: { message: string } | null }> };
-      };
-    })
+    const { error } = await supabase
       .from("site_settings")
       .update({
         pricing_card_fee_pct: cfg.card_fee,
@@ -286,7 +292,7 @@ function PrecificacaoPage() {
         pricing_fixed_cost_monthly: cfg.fixed_cost,
         pricing_expected_sales_monthly: Math.round(cfg.expected_sales),
       })
-      .eq("id", 1);
+      .eq("store_id", storeId);
     setSavingCfg(false);
     if (error) toast.error("Erro ao salvar configuração: " + error.message);
     else {
@@ -301,7 +307,8 @@ function PrecificacaoPage() {
     const { error } = await (supabase as any)
       .from("products")
       .update(patch)
-      .eq("id", id);
+      .eq("id", id)
+      .eq("store_id", storeId);
     if (error) {
       toast.error("Erro ao atualizar: " + error.message);
       load();
@@ -336,7 +343,11 @@ function PrecificacaoPage() {
     for (const p of list) {
       const m = calc(p, cfg);
       const rounded = Math.round(m.suggestedPrice * 100) / 100;
-      await supabase.from("products").update({ base_price: rounded }).eq("id", p.id);
+      await supabase
+        .from("products")
+        .update({ base_price: rounded })
+        .eq("id", p.id)
+        .eq("store_id", storeId);
     }
     toast.success(`${list.length} produtos ajustados`);
     load();

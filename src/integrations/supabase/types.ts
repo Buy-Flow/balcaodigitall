@@ -5060,7 +5060,7 @@ export type Database = {
           historical_yellow_factor: number
           id: number
           mode: string
-          singleton: boolean
+          singleton: boolean | null
           store_id: string
           updated_at: string
           warn_before_red_pct: number
@@ -5081,7 +5081,7 @@ export type Database = {
           historical_yellow_factor?: number
           id?: number
           mode?: string
-          singleton?: boolean
+          singleton?: boolean | null
           store_id?: string
           updated_at?: string
           warn_before_red_pct?: number
@@ -5102,7 +5102,7 @@ export type Database = {
           historical_yellow_factor?: number
           id?: number
           mode?: string
-          singleton?: boolean
+          singleton?: boolean | null
           store_id?: string
           updated_at?: string
           warn_before_red_pct?: number
