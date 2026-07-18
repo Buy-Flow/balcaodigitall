@@ -335,7 +335,7 @@ function MotoboyPortal() {
       const { data, error } = await supabase
         .from("proof_of_delivery_settings")
         .select("enabled, require_photo, block_completion_without_proof")
-        .eq("id", 1)
+        .limit(1)
         .maybeSingle();
       if (cancelled) return;
       if (!error && data) {
@@ -351,7 +351,7 @@ function MotoboyPortal() {
         const { data } = await supabase
           .from("proof_of_delivery_settings")
           .select("enabled, require_photo, block_completion_without_proof")
-          .eq("id", 1)
+          .limit(1)
           .maybeSingle();
         if (data) {
           const s = data as PodSettings;
@@ -377,7 +377,7 @@ function MotoboyPortal() {
       const { data, error } = await supabase
         .from("proof_of_delivery_settings")
         .select("enabled, require_photo, block_completion_without_proof")
-        .eq("id", 1)
+        .limit(1)
         .abortSignal(controller.signal)
         .maybeSingle();
       clearTimeout(timeout);
@@ -1129,7 +1129,7 @@ function OptimizeRouteWidget({
       const { data } = await supabase
         .from("route_optimization_settings")
         .select("enabled, min_stops")
-        .eq("id", 1)
+        .limit(1)
         .maybeSingle();
       if (data) {
         setEnabled(!!data.enabled);
