@@ -74,10 +74,10 @@ function PrePreparoPage() {
     const { data } = await supabase
       .from("prep_forecast_settings")
       .select("*")
-      .eq("id", 1)
+      .eq("store_id", storeId)
       .maybeSingle();
     if (data) setSettings(data as any);
-  }, []);
+  }, [storeId]);
 
   const loadProducts = useCallback(async () => {
     const { data } = await supabase
