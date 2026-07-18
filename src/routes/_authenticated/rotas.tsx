@@ -72,6 +72,8 @@ const DEFAULT_SETTINGS: Settings = {
 };
 
 function RotasPage() {
+function RotasPage() {
+  const storeId = useStoreId();
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
