@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 import { optimizeRoute, type OptimizeResult } from "@/lib/route-optimization.functions";
 import {
   Save, Loader2, Route as RouteIcon, Zap, Bike, MapPin, Navigation,
