@@ -78,6 +78,7 @@ import { Route as AuthenticatedAnaliseConcorrentesRouteImport } from './routes/_
 import { Route as AuthenticatedAlertasSonorosRouteImport } from './routes/_authenticated/alertas-sonoros'
 import { Route as AuthenticatedAiGrowthRouteImport } from './routes/_authenticated/ai-growth'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as CadastrarLojaNovoPasso2RouteImport } from './routes/cadastrar-loja.novo.passo-2'
 import { Route as ApiPublicWinbackCronRouteImport } from './routes/api/public/winback-cron'
 import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/public/whatsapp-webhook'
 import { Route as ApiPublicDailyInsightsCronRouteImport } from './routes/api/public/daily-insights-cron'
@@ -449,6 +450,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const CadastrarLojaNovoPasso2Route = CadastrarLojaNovoPasso2RouteImport.update({
+  id: '/passo-2',
+  path: '/passo-2',
+  getParentRoute: () => CadastrarLojaNovoRoute,
+} as any)
 const ApiPublicWinbackCronRoute = ApiPublicWinbackCronRouteImport.update({
   id: '/api/public/winback-cron',
   path: '/api/public/winback-cron',
@@ -578,7 +584,7 @@ export interface FileRoutesByFullPath {
   '/api/copilot-chat': typeof ApiCopilotChatRoute
   '/blog/gelato-vs-sorvete': typeof BlogGelatoVsSorveteRoute
   '/c/$token': typeof CTokenRoute
-  '/cadastrar-loja/novo': typeof CadastrarLojaNovoRoute
+  '/cadastrar-loja/novo': typeof CadastrarLojaNovoRouteWithChildren
   '/pagamento/$orderId': typeof PagamentoOrderIdRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/r/$code': typeof RCodeRoute
@@ -594,6 +600,7 @@ export interface FileRoutesByFullPath {
   '/api/public/daily-insights-cron': typeof ApiPublicDailyInsightsCronRoute
   '/api/public/whatsapp-webhook': typeof ApiPublicWhatsappWebhookRouteWithChildren
   '/api/public/winback-cron': typeof ApiPublicWinbackCronRoute
+  '/cadastrar-loja/novo/passo-2': typeof CadastrarLojaNovoPasso2Route
   '/api/public/webhook/asaas': typeof ApiPublicWebhookAsaasRoute
   '/api/public/whatsapp-webhook/$event': typeof ApiPublicWhatsappWebhookEventRoute
 }
@@ -660,7 +667,7 @@ export interface FileRoutesByTo {
   '/api/copilot-chat': typeof ApiCopilotChatRoute
   '/blog/gelato-vs-sorvete': typeof BlogGelatoVsSorveteRoute
   '/c/$token': typeof CTokenRoute
-  '/cadastrar-loja/novo': typeof CadastrarLojaNovoRoute
+  '/cadastrar-loja/novo': typeof CadastrarLojaNovoRouteWithChildren
   '/pagamento/$orderId': typeof PagamentoOrderIdRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/r/$code': typeof RCodeRoute
@@ -676,6 +683,7 @@ export interface FileRoutesByTo {
   '/api/public/daily-insights-cron': typeof ApiPublicDailyInsightsCronRoute
   '/api/public/whatsapp-webhook': typeof ApiPublicWhatsappWebhookRouteWithChildren
   '/api/public/winback-cron': typeof ApiPublicWinbackCronRoute
+  '/cadastrar-loja/novo/passo-2': typeof CadastrarLojaNovoPasso2Route
   '/api/public/webhook/asaas': typeof ApiPublicWebhookAsaasRoute
   '/api/public/whatsapp-webhook/$event': typeof ApiPublicWhatsappWebhookEventRoute
 }
@@ -744,7 +752,7 @@ export interface FileRoutesById {
   '/api/copilot-chat': typeof ApiCopilotChatRoute
   '/blog/gelato-vs-sorvete': typeof BlogGelatoVsSorveteRoute
   '/c/$token': typeof CTokenRoute
-  '/cadastrar-loja/novo': typeof CadastrarLojaNovoRoute
+  '/cadastrar-loja/novo': typeof CadastrarLojaNovoRouteWithChildren
   '/pagamento/$orderId': typeof PagamentoOrderIdRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/r/$code': typeof RCodeRoute
@@ -760,6 +768,7 @@ export interface FileRoutesById {
   '/api/public/daily-insights-cron': typeof ApiPublicDailyInsightsCronRoute
   '/api/public/whatsapp-webhook': typeof ApiPublicWhatsappWebhookRouteWithChildren
   '/api/public/winback-cron': typeof ApiPublicWinbackCronRoute
+  '/cadastrar-loja/novo/passo-2': typeof CadastrarLojaNovoPasso2Route
   '/api/public/webhook/asaas': typeof ApiPublicWebhookAsaasRoute
   '/api/public/whatsapp-webhook/$event': typeof ApiPublicWhatsappWebhookEventRoute
 }
@@ -844,6 +853,7 @@ export interface FileRouteTypes {
     | '/api/public/daily-insights-cron'
     | '/api/public/whatsapp-webhook'
     | '/api/public/winback-cron'
+    | '/cadastrar-loja/novo/passo-2'
     | '/api/public/webhook/asaas'
     | '/api/public/whatsapp-webhook/$event'
   fileRoutesByTo: FileRoutesByTo
@@ -926,6 +936,7 @@ export interface FileRouteTypes {
     | '/api/public/daily-insights-cron'
     | '/api/public/whatsapp-webhook'
     | '/api/public/winback-cron'
+    | '/cadastrar-loja/novo/passo-2'
     | '/api/public/webhook/asaas'
     | '/api/public/whatsapp-webhook/$event'
   id:
@@ -1009,6 +1020,7 @@ export interface FileRouteTypes {
     | '/api/public/daily-insights-cron'
     | '/api/public/whatsapp-webhook'
     | '/api/public/winback-cron'
+    | '/cadastrar-loja/novo/passo-2'
     | '/api/public/webhook/asaas'
     | '/api/public/whatsapp-webhook/$event'
   fileRoutesById: FileRoutesById
@@ -1532,6 +1544,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/cadastrar-loja/novo/passo-2': {
+      id: '/cadastrar-loja/novo/passo-2'
+      path: '/passo-2'
+      fullPath: '/cadastrar-loja/novo/passo-2'
+      preLoaderRoute: typeof CadastrarLojaNovoPasso2RouteImport
+      parentRoute: typeof CadastrarLojaNovoRoute
+    }
     '/api/public/winback-cron': {
       id: '/api/public/winback-cron'
       path: '/api/public/winback-cron'
@@ -1724,12 +1743,23 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface CadastrarLojaNovoRouteChildren {
+  CadastrarLojaNovoPasso2Route: typeof CadastrarLojaNovoPasso2Route
+}
+
+const CadastrarLojaNovoRouteChildren: CadastrarLojaNovoRouteChildren = {
+  CadastrarLojaNovoPasso2Route: CadastrarLojaNovoPasso2Route,
+}
+
+const CadastrarLojaNovoRouteWithChildren =
+  CadastrarLojaNovoRoute._addFileChildren(CadastrarLojaNovoRouteChildren)
+
 interface CadastrarLojaRouteChildren {
-  CadastrarLojaNovoRoute: typeof CadastrarLojaNovoRoute
+  CadastrarLojaNovoRoute: typeof CadastrarLojaNovoRouteWithChildren
 }
 
 const CadastrarLojaRouteChildren: CadastrarLojaRouteChildren = {
-  CadastrarLojaNovoRoute: CadastrarLojaNovoRoute,
+  CadastrarLojaNovoRoute: CadastrarLojaNovoRouteWithChildren,
 }
 
 const CadastrarLojaRouteWithChildren = CadastrarLojaRoute._addFileChildren(
