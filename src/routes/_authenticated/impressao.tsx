@@ -386,7 +386,9 @@ function PrintCenterPage() {
     setSaving(true);
     const { id, ...rest } = settings;
     void id;
-    const { error } = await supabase.from("print_settings").update(rest).eq("id", 1);
+    const { error } = await supabase
+      .from("print_settings")
+      .upsert({ ...rest, store_id: storeId }, { onConflict: "store_id" });
     setSaving(false);
     if (error) return toast.error(error.message);
     toast.success("Configurações salvas");
