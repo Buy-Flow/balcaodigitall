@@ -33,7 +33,7 @@ const PLANS = [
     features: [
       "Cardápio digital ilimitado",
       "Link exclusivo /loja/sua-marca",
-      "Pedidos por WhatsApp",
+      "Checkout nativo com PIX",
       "Até 50 pedidos/mês",
     ],
   },
@@ -46,9 +46,9 @@ const PLANS = [
     highlight: true,
     features: [
       "Pedidos ilimitados",
+      "Checkout com PIX e cartão de crédito",
       "PDV e comanda de mesa",
       "Cupons e programa de fidelidade",
-      "Automação de WhatsApp com IA",
       "Suporte prioritário",
     ],
   },
