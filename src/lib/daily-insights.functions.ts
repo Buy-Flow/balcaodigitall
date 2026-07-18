@@ -52,8 +52,9 @@ export const getDailyInsightSettings = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     await assertAdminOrManager(context.supabase, context.userId);
+    const storeId = await getCurrentStoreId(context.supabase);
     const { data, error } = await context.supabase
-      .from("daily_insight_settings").select("*").eq("id", 1).maybeSingle();
+      .from("daily_insight_settings").select("*").eq("store_id", storeId).maybeSingle();
     if (error) throw new Error(error.message);
     return data;
   });
@@ -63,11 +64,12 @@ export const updateDailyInsightSettings = createServerFn({ method: "POST" })
   .inputValidator((raw: unknown) => SettingsPatch.parse(raw))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
+    const storeId = await getCurrentStoreId(context.supabase);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("daily_insight_settings")
       .update({ ...data, updated_at: new Date().toISOString() })
-      .eq("id", 1).select("*").single();
+      .eq("store_id", storeId).select("*").single();
     if (error) throw new Error(error.message);
     return row;
   });
@@ -77,12 +79,14 @@ export const runDailyInsightsNow = createServerFn({ method: "POST" })
   .inputValidator((raw: unknown) => z.object({ dry_run: z.boolean().optional() }).parse(raw ?? {}))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
+    const storeId = await getCurrentStoreId(context.supabase);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { runDailyInsights } = await import("./daily-insights.server");
     return await runDailyInsights({
       supabaseAdmin: supabaseAdmin as never,
       triggeredBy: "manual",
       dryRun: data.dry_run ?? false,
+      storeId,
     });
   });
 
