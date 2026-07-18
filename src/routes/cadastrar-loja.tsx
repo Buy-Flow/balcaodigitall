@@ -4,17 +4,17 @@ import { ArrowRight, Check, Rocket, Sparkles, Store, Zap } from "lucide-react";
 export const Route = createFileRoute("/cadastrar-loja")({
   head: () => ({
     meta: [
-      { title: "Crie sua loja online grátis — Quero Bis" },
+      { title: "Crie sua loja online grátis — Balcão Digital" },
       {
         name: "description",
         content:
-          "Cadastre sua sorveteria, doceria ou restaurante em 2 minutos. Cardápio digital, PDV, delivery e WhatsApp — tudo em um só lugar. Comece grátis.",
+          "Cadastre sua loja em 2 minutos. Cardápio digital, checkout nativo com PIX e cartão, PDV e delivery — tudo em um só lugar. Comece grátis.",
       },
-      { property: "og:title", content: "Crie sua loja online grátis — Quero Bis" },
+      { property: "og:title", content: "Crie sua loja online grátis — Balcão Digital" },
       {
         property: "og:description",
         content:
-          "Cadastre sua loja em 2 minutos. Cardápio, PDV, delivery e WhatsApp — tudo em um só lugar.",
+          "Cardápio digital, checkout nativo PIX e cartão, PDV e delivery — tudo em um só lugar.",
       },
       { property: "og:type", content: "website" },
     ],
