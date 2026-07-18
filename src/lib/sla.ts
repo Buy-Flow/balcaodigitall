@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { useStoreId } from "@/lib/store-context";
 
 export type SlaMode = "fixed" | "historical";
 export type OrderMode = "entrega" | "retirada" | "mesa" | string;
