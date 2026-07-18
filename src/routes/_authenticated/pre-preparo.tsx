@@ -58,6 +58,8 @@ type ProductRow = {
 };
 
 function PrePreparoPage() {
+function PrePreparoPage() {
+  const storeId = useStoreId();
   const [tab, setTab] = useState<"plan" | "products" | "settings">("plan");
   const [settings, setSettings] = useState<Settings | null>(null);
   const [savingSettings, setSavingSettings] = useState(false);
