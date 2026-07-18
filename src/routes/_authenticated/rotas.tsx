@@ -136,22 +136,25 @@ function RotasPage() {
     setSaving(true);
     const { error } = await supabase
       .from("route_optimization_settings")
-      .update({
-        enabled: settings.enabled,
-        min_stops: settings.min_stops,
-        max_stops: settings.max_stops,
-        provider: settings.provider,
-        travel_mode: settings.travel_mode,
-        traffic_mode: settings.traffic_mode,
-        avoid_tolls: settings.avoid_tolls,
-        avoid_highways: settings.avoid_highways,
-        avoid_ferries: settings.avoid_ferries,
-        return_to_store: settings.return_to_store,
-        auto_optimize: settings.auto_optimize,
-        notify_courier: settings.notify_courier,
-        extra_time_per_stop_min: settings.extra_time_per_stop_min,
-      })
-      .eq("id", 1);
+      .upsert(
+        {
+          store_id: storeId,
+          enabled: settings.enabled,
+          min_stops: settings.min_stops,
+          max_stops: settings.max_stops,
+          provider: settings.provider,
+          travel_mode: settings.travel_mode,
+          traffic_mode: settings.traffic_mode,
+          avoid_tolls: settings.avoid_tolls,
+          avoid_highways: settings.avoid_highways,
+          avoid_ferries: settings.avoid_ferries,
+          return_to_store: settings.return_to_store,
+          auto_optimize: settings.auto_optimize,
+          notify_courier: settings.notify_courier,
+          extra_time_per_stop_min: settings.extra_time_per_stop_min,
+        },
+        { onConflict: "store_id" },
+      );
     setSaving(false);
     if (error) return toast.error("Erro ao salvar: " + error.message);
     toast.success("Configurações salvas");
