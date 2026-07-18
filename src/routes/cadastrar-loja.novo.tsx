@@ -162,7 +162,7 @@ function WizardNovoLoja() {
 
   const previewUrl = useMemo(() => {
     if (!data.slug) return "seu-endereco";
-    return `queurobis.app/loja/${data.slug}`;
+    return `balcaodigital.app/loja/${data.slug}`;
   }, [data.slug]);
 
   const canAdvance =
@@ -205,7 +205,7 @@ function WizardNovoLoja() {
           </Link>
           <div className="flex items-center gap-2 text-sm font-semibold">
             <Sparkles className="h-4 w-4 text-neon-pink" />
-            Quero Bis
+            Balcão Digital
           </div>
         </div>
       </header>
@@ -270,7 +270,7 @@ function WizardNovoLoja() {
               }`}
             >
               <span className="select-none pl-4 text-sm text-muted-foreground">
-                queurobis.app/loja/
+                balcaodigital.app/loja/
               </span>
               <input
                 id="store-slug"
