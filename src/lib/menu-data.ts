@@ -908,7 +908,7 @@ export function useUpdateSettings() {
       if (pixErr) throw pixErr;
     },
     onSuccess: (_data, settings) => {
-      qc.setQueryData(siteSettingsQueryOptions.queryKey, settings);
+      qc.setQueryData(siteSettingsQueryOptions(MOTHER_STORE_ID).queryKey, settings);
       invalidate();
     },
   });
