@@ -133,6 +133,7 @@ function itemRevenue(it: OrderItemRow) {
 /* ---------------- Page ---------------- */
 
 function LucratividadePage() {
+  const storeId = useStoreId();
   const [period, setPeriod] = useState<PeriodKey>("30d");
   const [loading, setLoading] = useState(true);
   const [firstDate, setFirstDate] = useState<Date | null>(null);
