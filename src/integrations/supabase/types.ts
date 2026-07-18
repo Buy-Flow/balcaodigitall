@@ -21,6 +21,7 @@ export type Database = {
           items: Json
           notified_at: string | null
           recovered_at: string | null
+          store_id: string
           subtotal: number
           updated_at: string
           user_id: string
@@ -31,6 +32,7 @@ export type Database = {
           items?: Json
           notified_at?: string | null
           recovered_at?: string | null
+          store_id?: string
           subtotal?: number
           updated_at?: string
           user_id: string
@@ -41,11 +43,20 @@ export type Database = {
           items?: Json
           notified_at?: string | null
           recovered_at?: string | null
+          store_id?: string
           subtotal?: number
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "abandoned_carts_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ai_campaigns: {
         Row: {
@@ -58,6 +69,7 @@ export type Database = {
           recipients: Json
           recipients_count: number
           status: string
+          store_id: string
         }
         Insert: {
           channel?: string
@@ -69,6 +81,7 @@ export type Database = {
           recipients?: Json
           recipients_count?: number
           status?: string
+          store_id?: string
         }
         Update: {
           channel?: string
@@ -80,6 +93,7 @@ export type Database = {
           recipients?: Json
           recipients_count?: number
           status?: string
+          store_id?: string
         }
         Relationships: [
           {
@@ -89,23 +103,33 @@ export type Database = {
             referencedRelation: "ai_insights"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "ai_campaigns_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       ai_conversation_memory: {
         Row: {
           conversation_id: string
+          store_id: string
           summary: string
           turns_since_summary: number
           updated_at: string
         }
         Insert: {
           conversation_id: string
+          store_id?: string
           summary?: string
           turns_since_summary?: number
           updated_at?: string
         }
         Update: {
           conversation_id?: string
+          store_id?: string
           summary?: string
           turns_since_summary?: number
           updated_at?: string
@@ -118,6 +142,13 @@ export type Database = {
             referencedRelation: "whatsapp_conversations"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "ai_conversation_memory_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       ai_growth_chat: {
@@ -126,6 +157,7 @@ export type Database = {
           created_at: string
           id: string
           role: string
+          store_id: string
           thread_id: string | null
           user_id: string
         }
@@ -134,6 +166,7 @@ export type Database = {
           created_at?: string
           id?: string
           role: string
+          store_id?: string
           thread_id?: string | null
           user_id: string
         }
@@ -142,10 +175,18 @@ export type Database = {
           created_at?: string
           id?: string
           role?: string
+          store_id?: string
           thread_id?: string | null
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "ai_growth_chat_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "ai_growth_chat_thread_id_fkey"
             columns: ["thread_id"]
@@ -159,6 +200,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          store_id: string
           title: string
           updated_at: string
           user_id: string
@@ -166,6 +208,7 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          store_id?: string
           title?: string
           updated_at?: string
           user_id: string
@@ -173,11 +216,20 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          store_id?: string
           title?: string
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "ai_growth_threads_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       ai_insights: {
         Row: {
@@ -191,6 +243,7 @@ export type Database = {
           mensagem: string
           priority: string
           status: string
+          store_id: string
           title: string
         }
         Insert: {
@@ -204,6 +257,7 @@ export type Database = {
           mensagem: string
           priority: string
           status?: string
+          store_id?: string
           title: string
         }
         Update: {
@@ -217,9 +271,18 @@ export type Database = {
           mensagem?: string
           priority?: string
           status?: string
+          store_id?: string
           title?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "ai_insights_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       asaas_webhook_events: {
         Row: {
@@ -281,6 +344,7 @@ export type Database = {
           created_at: string
           id: string
           run_key: string
+          store_id: string
           user_id: string
         }
         Insert: {
@@ -288,6 +352,7 @@ export type Database = {
           created_at?: string
           id?: string
           run_key: string
+          store_id?: string
           user_id: string
         }
         Update: {
@@ -295,6 +360,7 @@ export type Database = {
           created_at?: string
           id?: string
           run_key?: string
+          store_id?: string
           user_id?: string
         }
         Relationships: [
@@ -303,6 +369,13 @@ export type Database = {
             columns: ["automation_id"]
             isOneToOne: false
             referencedRelation: "push_automations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "automation_runs_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -316,6 +389,7 @@ export type Database = {
           id: string
           notes: string | null
           push_sent_at: string | null
+          store_id: string
           used_at: string | null
           user_id: string
           year: number
@@ -328,6 +402,7 @@ export type Database = {
           id?: string
           notes?: string | null
           push_sent_at?: string | null
+          store_id?: string
           used_at?: string | null
           user_id: string
           year: number
@@ -340,6 +415,7 @@ export type Database = {
           id?: string
           notes?: string | null
           push_sent_at?: string | null
+          store_id?: string
           used_at?: string | null
           user_id?: string
           year?: number
@@ -350,6 +426,13 @@ export type Database = {
             columns: ["coupon_id"]
             isOneToOne: false
             referencedRelation: "promo_coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "birthday_gifts_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -372,6 +455,7 @@ export type Database = {
           push_auto: boolean
           push_body: string
           push_title: string
+          store_id: string
           updated_at: string
           validity_days: number
           validity_mode: string
@@ -393,6 +477,7 @@ export type Database = {
           push_auto?: boolean
           push_body?: string
           push_title?: string
+          store_id?: string
           updated_at?: string
           validity_days?: number
           validity_mode?: string
@@ -414,11 +499,20 @@ export type Database = {
           push_auto?: boolean
           push_body?: string
           push_title?: string
+          store_id?: string
           updated_at?: string
           validity_days?: number
           validity_mode?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "birthday_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       cash_close_reports: {
         Row: {
@@ -428,6 +522,7 @@ export type Database = {
           pdf_path: string | null
           report_date: string
           sent_at: string | null
+          store_id: string
           totals: Json
           triggered_by: string
           triggered_user: string | null
@@ -442,6 +537,7 @@ export type Database = {
           pdf_path?: string | null
           report_date: string
           sent_at?: string | null
+          store_id?: string
           totals?: Json
           triggered_by?: string
           triggered_user?: string | null
@@ -456,6 +552,7 @@ export type Database = {
           pdf_path?: string | null
           report_date?: string
           sent_at?: string | null
+          store_id?: string
           totals?: Json
           triggered_by?: string
           triggered_user?: string | null
@@ -463,7 +560,15 @@ export type Database = {
           whatsapp_status?: string
           whatsapp_targets?: string[] | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "cash_close_reports_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       cash_close_settings: {
         Row: {
@@ -484,6 +589,7 @@ export type Database = {
           send_minute: number
           send_pdf: boolean
           send_text_summary: boolean
+          store_id: string
           timezone: string
           updated_at: string
           weekdays: number[]
@@ -507,6 +613,7 @@ export type Database = {
           send_minute?: number
           send_pdf?: boolean
           send_text_summary?: boolean
+          store_id?: string
           timezone?: string
           updated_at?: string
           weekdays?: number[]
@@ -530,12 +637,21 @@ export type Database = {
           send_minute?: number
           send_pdf?: boolean
           send_text_summary?: boolean
+          store_id?: string
           timezone?: string
           updated_at?: string
           weekdays?: number[]
           whatsapp_numbers?: string[]
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "cash_close_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       cash_movements: {
         Row: {
@@ -547,6 +663,7 @@ export type Database = {
           order_id: string | null
           payment_method: string
           session_id: string
+          store_id: string
           type: string
         }
         Insert: {
@@ -558,6 +675,7 @@ export type Database = {
           order_id?: string | null
           payment_method?: string
           session_id: string
+          store_id?: string
           type: string
         }
         Update: {
@@ -569,6 +687,7 @@ export type Database = {
           order_id?: string | null
           payment_method?: string
           session_id?: string
+          store_id?: string
           type?: string
         }
         Relationships: [
@@ -593,6 +712,13 @@ export type Database = {
             referencedRelation: "cash_sessions"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "cash_movements_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       cash_sessions: {
@@ -610,6 +736,7 @@ export type Database = {
           operator_id: string | null
           operator_name: string | null
           status: string
+          store_id: string
           terminal: string | null
           updated_at: string
         }
@@ -627,6 +754,7 @@ export type Database = {
           operator_id?: string | null
           operator_name?: string | null
           status?: string
+          store_id?: string
           terminal?: string | null
           updated_at?: string
         }
@@ -644,10 +772,19 @@ export type Database = {
           operator_id?: string | null
           operator_name?: string | null
           status?: string
+          store_id?: string
           terminal?: string | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "cash_sessions_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       categories: {
         Row: {
@@ -663,6 +800,7 @@ export type Database = {
           image_url: string | null
           name: string
           sort_order: number
+          store_id: string
           updated_at: string
         }
         Insert: {
@@ -678,6 +816,7 @@ export type Database = {
           image_url?: string | null
           name: string
           sort_order?: number
+          store_id?: string
           updated_at?: string
         }
         Update: {
@@ -693,9 +832,18 @@ export type Database = {
           image_url?: string | null
           name?: string
           sort_order?: number
+          store_id?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "categories_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       combos: {
         Row: {
@@ -708,6 +856,7 @@ export type Database = {
           name: string
           rules: Json
           sort_order: number
+          store_id: string
           updated_at: string
         }
         Insert: {
@@ -720,6 +869,7 @@ export type Database = {
           name: string
           rules?: Json
           sort_order?: number
+          store_id?: string
           updated_at?: string
         }
         Update: {
@@ -732,9 +882,18 @@ export type Database = {
           name?: string
           rules?: Json
           sort_order?: number
+          store_id?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "combos_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       competitor_analyses: {
         Row: {
@@ -749,6 +908,7 @@ export type Database = {
           photo_paths: string[]
           region: string | null
           status: string
+          store_id: string
           summary: Json
           updated_at: string
         }
@@ -764,6 +924,7 @@ export type Database = {
           photo_paths?: string[]
           region?: string | null
           status?: string
+          store_id?: string
           summary?: Json
           updated_at?: string
         }
@@ -779,10 +940,19 @@ export type Database = {
           photo_paths?: string[]
           region?: string | null
           status?: string
+          store_id?: string
           summary?: Json
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "competitor_analyses_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       copilot_actions: {
         Row: {
@@ -793,6 +963,7 @@ export type Database = {
           result: Json | null
           reverted_at: string | null
           status: string
+          store_id: string
           target_id: string | null
           target_table: string | null
           thread_id: string | null
@@ -806,6 +977,7 @@ export type Database = {
           result?: Json | null
           reverted_at?: string | null
           status?: string
+          store_id?: string
           target_id?: string | null
           target_table?: string | null
           thread_id?: string | null
@@ -819,12 +991,20 @@ export type Database = {
           result?: Json | null
           reverted_at?: string | null
           status?: string
+          store_id?: string
           target_id?: string | null
           target_table?: string | null
           thread_id?: string | null
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "copilot_actions_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "copilot_actions_thread_id_fkey"
             columns: ["thread_id"]
@@ -840,6 +1020,7 @@ export type Database = {
           id: string
           parts: Json
           role: string
+          store_id: string
           thread_id: string
         }
         Insert: {
@@ -847,6 +1028,7 @@ export type Database = {
           id?: string
           parts?: Json
           role: string
+          store_id?: string
           thread_id: string
         }
         Update: {
@@ -854,9 +1036,17 @@ export type Database = {
           id?: string
           parts?: Json
           role?: string
+          store_id?: string
           thread_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "copilot_messages_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "copilot_messages_thread_id_fkey"
             columns: ["thread_id"]
@@ -870,6 +1060,7 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          store_id: string
           title: string
           updated_at: string
           user_id: string
@@ -877,6 +1068,7 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          store_id?: string
           title?: string
           updated_at?: string
           user_id: string
@@ -884,11 +1076,20 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          store_id?: string
           title?: string
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "copilot_threads_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       courier_locations: {
         Row: {
@@ -902,6 +1103,7 @@ export type Database = {
           order_id: string | null
           recorded_at: string
           speed: number | null
+          store_id: string
         }
         Insert: {
           accuracy?: number | null
@@ -914,6 +1116,7 @@ export type Database = {
           order_id?: string | null
           recorded_at?: string
           speed?: number | null
+          store_id?: string
         }
         Update: {
           accuracy?: number | null
@@ -926,6 +1129,7 @@ export type Database = {
           order_id?: string | null
           recorded_at?: string
           speed?: number | null
+          store_id?: string
         }
         Relationships: [
           {
@@ -963,6 +1167,13 @@ export type Database = {
             referencedRelation: "orders"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "courier_locations_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       couriers: {
@@ -987,6 +1198,7 @@ export type Database = {
           rating_count: number
           speed: number | null
           status: string
+          store_id: string
           total_deliveries: number
           total_earnings: number
           updated_at: string
@@ -1014,6 +1226,7 @@ export type Database = {
           rating_count?: number
           speed?: number | null
           status?: string
+          store_id?: string
           total_deliveries?: number
           total_earnings?: number
           updated_at?: string
@@ -1041,13 +1254,22 @@ export type Database = {
           rating_count?: number
           speed?: number | null
           status?: string
+          store_id?: string
           total_deliveries?: number
           total_earnings?: number
           updated_at?: string
           user_id?: string | null
           vehicle?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "couriers_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       daily_insight_settings: {
         Row: {
@@ -1077,6 +1299,7 @@ export type Database = {
           send_minute: number
           send_push: boolean
           send_whatsapp: boolean
+          store_id: string
           timezone: string
           updated_at: string
           weekdays: Json
@@ -1109,6 +1332,7 @@ export type Database = {
           send_minute?: number
           send_push?: boolean
           send_whatsapp?: boolean
+          store_id?: string
           timezone?: string
           updated_at?: string
           weekdays?: Json
@@ -1141,12 +1365,21 @@ export type Database = {
           send_minute?: number
           send_push?: boolean
           send_whatsapp?: boolean
+          store_id?: string
           timezone?: string
           updated_at?: string
           weekdays?: Json
           whatsapp_target?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "daily_insight_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       daily_insights: {
         Row: {
@@ -1166,6 +1399,7 @@ export type Database = {
           severity: string
           snoozed_until: string | null
           status: string
+          store_id: string
           suggested_action: string | null
           title: string
           triggered_by: string
@@ -1188,6 +1422,7 @@ export type Database = {
           severity?: string
           snoozed_until?: string | null
           status?: string
+          store_id?: string
           suggested_action?: string | null
           title: string
           triggered_by?: string
@@ -1210,12 +1445,21 @@ export type Database = {
           severity?: string
           snoozed_until?: string | null
           status?: string
+          store_id?: string
           suggested_action?: string | null
           title?: string
           triggered_by?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "daily_insights_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       delivery_offers: {
         Row: {
@@ -1231,6 +1475,7 @@ export type Database = {
           order_id: string
           responded_at: string | null
           status: string
+          store_id: string
         }
         Insert: {
           broadcast?: boolean
@@ -1245,6 +1490,7 @@ export type Database = {
           order_id: string
           responded_at?: string | null
           status?: string
+          store_id?: string
         }
         Update: {
           broadcast?: boolean
@@ -1259,6 +1505,7 @@ export type Database = {
           order_id?: string
           responded_at?: string | null
           status?: string
+          store_id?: string
         }
         Relationships: [
           {
@@ -1296,22 +1543,32 @@ export type Database = {
             referencedRelation: "orders"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "delivery_offers_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       favorites: {
         Row: {
           created_at: string
           product_id: string
+          store_id: string
           user_id: string
         }
         Insert: {
           created_at?: string
           product_id: string
+          store_id?: string
           user_id: string
         }
         Update: {
           created_at?: string
           product_id?: string
+          store_id?: string
           user_id?: string
         }
         Relationships: [
@@ -1322,6 +1579,13 @@ export type Database = {
             referencedRelation: "products"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "favorites_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       floor_plan_walls: {
@@ -1329,6 +1593,7 @@ export type Database = {
           color: string
           created_at: string
           id: string
+          store_id: string
           thickness: number
           x1: number
           x2: number
@@ -1339,6 +1604,7 @@ export type Database = {
           color?: string
           created_at?: string
           id?: string
+          store_id?: string
           thickness?: number
           x1: number
           x2: number
@@ -1349,13 +1615,22 @@ export type Database = {
           color?: string
           created_at?: string
           id?: string
+          store_id?: string
           thickness?: number
           x1?: number
           x2?: number
           y1?: number
           y2?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "floor_plan_walls_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       inventory_items: {
         Row: {
@@ -1369,6 +1644,7 @@ export type Database = {
           notes: string | null
           sku: string | null
           stock: number
+          store_id: string
           supplier: string | null
           supplier_phone: string | null
           unit: string
@@ -1385,6 +1661,7 @@ export type Database = {
           notes?: string | null
           sku?: string | null
           stock?: number
+          store_id?: string
           supplier?: string | null
           supplier_phone?: string | null
           unit?: string
@@ -1401,12 +1678,21 @@ export type Database = {
           notes?: string | null
           sku?: string | null
           stock?: number
+          store_id?: string
           supplier?: string | null
           supplier_phone?: string | null
           unit?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "inventory_items_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       inventory_movements: {
         Row: {
@@ -1419,6 +1705,7 @@ export type Database = {
           qty: number
           reason: string | null
           reference: string | null
+          store_id: string
           unit_cost: number | null
           user_id: string | null
         }
@@ -1432,6 +1719,7 @@ export type Database = {
           qty: number
           reason?: string | null
           reference?: string | null
+          store_id?: string
           unit_cost?: number | null
           user_id?: string | null
         }
@@ -1445,6 +1733,7 @@ export type Database = {
           qty?: number
           reason?: string | null
           reference?: string | null
+          store_id?: string
           unit_cost?: number | null
           user_id?: string | null
         }
@@ -1463,6 +1752,13 @@ export type Database = {
             referencedRelation: "products"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "inventory_movements_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       loyalty: {
@@ -1471,6 +1767,7 @@ export type Database = {
           last_birthday_bonus: string | null
           lifetime_stamps: number
           stamps: number
+          store_id: string
           total_redeemed: number
           updated_at: string
           user_id: string
@@ -1480,6 +1777,7 @@ export type Database = {
           last_birthday_bonus?: string | null
           lifetime_stamps?: number
           stamps?: number
+          store_id?: string
           total_redeemed?: number
           updated_at?: string
           user_id: string
@@ -1489,11 +1787,20 @@ export type Database = {
           last_birthday_bonus?: string | null
           lifetime_stamps?: number
           stamps?: number
+          store_id?: string
           total_redeemed?: number
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "loyalty_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       loyalty_coupons: {
         Row: {
@@ -1501,6 +1808,7 @@ export type Database = {
           created_at: string
           discount_value: number
           id: string
+          store_id: string
           used_at: string | null
           user_id: string
         }
@@ -1509,6 +1817,7 @@ export type Database = {
           created_at?: string
           discount_value?: number
           id?: string
+          store_id?: string
           used_at?: string | null
           user_id: string
         }
@@ -1517,10 +1826,19 @@ export type Database = {
           created_at?: string
           discount_value?: number
           id?: string
+          store_id?: string
           used_at?: string | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "loyalty_coupons_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       loyalty_tiers: {
         Row: {
@@ -1535,6 +1853,7 @@ export type Database = {
           redeem_cost: number
           sort_order: number
           stamps_per_order: number
+          store_id: string
           tier: string
           updated_at: string
         }
@@ -1550,6 +1869,7 @@ export type Database = {
           redeem_cost?: number
           sort_order: number
           stamps_per_order?: number
+          store_id?: string
           tier: string
           updated_at?: string
         }
@@ -1565,10 +1885,19 @@ export type Database = {
           redeem_cost?: number
           sort_order?: number
           stamps_per_order?: number
+          store_id?: string
           tier?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "loyalty_tiers_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       media_library: {
         Row: {
@@ -1583,6 +1912,7 @@ export type Database = {
           name: string
           size_bytes: number | null
           storage_path: string
+          store_id: string
           tags: string[]
           updated_at: string
           uploaded_by: string | null
@@ -1602,6 +1932,7 @@ export type Database = {
           name: string
           size_bytes?: number | null
           storage_path: string
+          store_id?: string
           tags?: string[]
           updated_at?: string
           uploaded_by?: string | null
@@ -1621,6 +1952,7 @@ export type Database = {
           name?: string
           size_bytes?: number | null
           storage_path?: string
+          store_id?: string
           tags?: string[]
           updated_at?: string
           uploaded_by?: string | null
@@ -1628,7 +1960,15 @@ export type Database = {
           usage_count?: number
           width?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "media_library_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       order_items: {
         Row: {
@@ -1643,6 +1983,7 @@ export type Database = {
           quantity: number
           removed: Json
           size: string | null
+          store_id: string
           unit_price: number
         }
         Insert: {
@@ -1657,6 +1998,7 @@ export type Database = {
           quantity: number
           removed?: Json
           size?: string | null
+          store_id?: string
           unit_price: number
         }
         Update: {
@@ -1671,6 +2013,7 @@ export type Database = {
           quantity?: number
           removed?: Json
           size?: string | null
+          store_id?: string
           unit_price?: number
         }
         Relationships: [
@@ -1686,6 +2029,13 @@ export type Database = {
             columns: ["order_id"]
             isOneToOne: false
             referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -1739,6 +2089,7 @@ export type Database = {
           reference: string | null
           service_fee: number | null
           status: string
+          store_id: string
           subtotal: number
           table_id: string | null
           total: number
@@ -1794,6 +2145,7 @@ export type Database = {
           reference?: string | null
           service_fee?: number | null
           status?: string
+          store_id?: string
           subtotal: number
           table_id?: string | null
           total: number
@@ -1849,6 +2201,7 @@ export type Database = {
           reference?: string | null
           service_fee?: number | null
           status?: string
+          store_id?: string
           subtotal?: number
           table_id?: string | null
           total?: number
@@ -1877,6 +2230,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "order_tracking_public"
             referencedColumns: ["courier_id"]
+          },
+          {
+            foreignKeyName: "orders_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
           },
           {
             foreignKeyName: "orders_table_id_fkey"
@@ -1950,6 +2310,7 @@ export type Database = {
           notify_channels: string[]
           round_up: boolean
           safety_stock_pct: number
+          store_id: string
           updated_at: string
           waste_target_pct: number
           weather_boost_pct: number
@@ -1974,6 +2335,7 @@ export type Database = {
           notify_channels?: string[]
           round_up?: boolean
           safety_stock_pct?: number
+          store_id?: string
           updated_at?: string
           waste_target_pct?: number
           weather_boost_pct?: number
@@ -1998,12 +2360,21 @@ export type Database = {
           notify_channels?: string[]
           round_up?: boolean
           safety_stock_pct?: number
+          store_id?: string
           updated_at?: string
           waste_target_pct?: number
           weather_boost_pct?: number
           weekend_boost_pct?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "prep_forecast_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       print_jobs: {
         Row: {
@@ -2017,6 +2388,7 @@ export type Database = {
           printer_id: string | null
           retries: number
           status: string
+          store_id: string
         }
         Insert: {
           created_at?: string
@@ -2029,6 +2401,7 @@ export type Database = {
           printer_id?: string | null
           retries?: number
           status?: string
+          store_id?: string
         }
         Update: {
           created_at?: string
@@ -2041,6 +2414,7 @@ export type Database = {
           printer_id?: string | null
           retries?: number
           status?: string
+          store_id?: string
         }
         Relationships: [
           {
@@ -2064,6 +2438,13 @@ export type Database = {
             referencedRelation: "print_printers"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "print_jobs_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       print_printers: {
@@ -2080,6 +2461,7 @@ export type Database = {
           name: string
           paper_width: number | null
           sort_index: number
+          store_id: string
           target: string
           updated_at: string
         }
@@ -2096,6 +2478,7 @@ export type Database = {
           name: string
           paper_width?: number | null
           sort_index?: number
+          store_id?: string
           target?: string
           updated_at?: string
         }
@@ -2112,10 +2495,19 @@ export type Database = {
           name?: string
           paper_width?: number | null
           sort_index?: number
+          store_id?: string
           target?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "print_printers_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       print_settings: {
         Row: {
@@ -2143,6 +2535,7 @@ export type Database = {
           show_pix: boolean
           show_qr: boolean
           silent_mode: boolean
+          store_id: string
           tax_note: string
           updated_at: string
         }
@@ -2171,6 +2564,7 @@ export type Database = {
           show_pix?: boolean
           show_qr?: boolean
           silent_mode?: boolean
+          store_id?: string
           tax_note?: string
           updated_at?: string
         }
@@ -2199,10 +2593,19 @@ export type Database = {
           show_pix?: boolean
           show_qr?: boolean
           silent_mode?: boolean
+          store_id?: string
           tax_note?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "print_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       product_badges: {
         Row: {
@@ -2213,6 +2616,7 @@ export type Database = {
           id: string
           name: string
           sort_order: number
+          store_id: string
           updated_at: string
         }
         Insert: {
@@ -2223,6 +2627,7 @@ export type Database = {
           id?: string
           name: string
           sort_order?: number
+          store_id?: string
           updated_at?: string
         }
         Update: {
@@ -2233,9 +2638,18 @@ export type Database = {
           id?: string
           name?: string
           sort_order?: number
+          store_id?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "product_badges_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       product_recipes: {
         Row: {
@@ -2246,6 +2660,7 @@ export type Database = {
           product_id: string
           qty: number
           sort_order: number
+          store_id: string
           updated_at: string
           waste_pct: number
         }
@@ -2257,6 +2672,7 @@ export type Database = {
           product_id: string
           qty: number
           sort_order?: number
+          store_id?: string
           updated_at?: string
           waste_pct?: number
         }
@@ -2268,6 +2684,7 @@ export type Database = {
           product_id?: string
           qty?: number
           sort_order?: number
+          store_id?: string
           updated_at?: string
           waste_pct?: number
         }
@@ -2284,6 +2701,13 @@ export type Database = {
             columns: ["product_id"]
             isOneToOne: false
             referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "product_recipes_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -2307,6 +2731,7 @@ export type Database = {
           packaging_cost: number | null
           removable: Json | null
           sizes: Json | null
+          store_id: string
           tags: string[] | null
           target_margin_pct: number | null
           updated_at: string
@@ -2330,6 +2755,7 @@ export type Database = {
           packaging_cost?: number | null
           removable?: Json | null
           sizes?: Json | null
+          store_id?: string
           tags?: string[] | null
           target_margin_pct?: number | null
           updated_at?: string
@@ -2353,12 +2779,21 @@ export type Database = {
           packaging_cost?: number | null
           removable?: Json | null
           sizes?: Json | null
+          store_id?: string
           tags?: string[] | null
           target_margin_pct?: number | null
           updated_at?: string
           usage_count?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "product_templates_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       products: {
         Row: {
@@ -2403,6 +2838,7 @@ export type Database = {
           sizes: Json
           sort_order: number
           stock: number | null
+          store_id: string
           target_margin_pct: number | null
           updated_at: string
           upsell_price: number | null
@@ -2449,6 +2885,7 @@ export type Database = {
           sizes?: Json
           sort_order?: number
           stock?: number | null
+          store_id?: string
           target_margin_pct?: number | null
           updated_at?: string
           upsell_price?: number | null
@@ -2495,6 +2932,7 @@ export type Database = {
           sizes?: Json
           sort_order?: number
           stock?: number | null
+          store_id?: string
           target_margin_pct?: number | null
           updated_at?: string
           upsell_price?: number | null
@@ -2505,6 +2943,13 @@ export type Database = {
             columns: ["category"]
             isOneToOne: false
             referencedRelation: "categories"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "products_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -2566,6 +3011,7 @@ export type Database = {
           id: string
           order_id: string | null
           redeemed_at: string
+          store_id: string
           user_id: string
         }
         Insert: {
@@ -2573,6 +3019,7 @@ export type Database = {
           id?: string
           order_id?: string | null
           redeemed_at?: string
+          store_id?: string
           user_id: string
         }
         Update: {
@@ -2580,6 +3027,7 @@ export type Database = {
           id?: string
           order_id?: string | null
           redeemed_at?: string
+          store_id?: string
           user_id?: string
         }
         Relationships: [
@@ -2588,6 +3036,13 @@ export type Database = {
             columns: ["coupon_id"]
             isOneToOne: false
             referencedRelation: "promo_coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "promo_coupon_redemptions_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -2606,6 +3061,7 @@ export type Database = {
           note: string | null
           per_user_limit: number
           starts_at: string | null
+          store_id: string
           updated_at: string
           uses: number
         }
@@ -2622,6 +3078,7 @@ export type Database = {
           note?: string | null
           per_user_limit?: number
           starts_at?: string | null
+          store_id?: string
           updated_at?: string
           uses?: number
         }
@@ -2638,10 +3095,19 @@ export type Database = {
           note?: string | null
           per_user_limit?: number
           starts_at?: string | null
+          store_id?: string
           updated_at?: string
           uses?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "promo_coupons_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       proof_of_delivery_settings: {
         Row: {
@@ -2665,6 +3131,7 @@ export type Database = {
           require_signature: boolean
           require_skip_reason: boolean
           retention_days: number
+          store_id: string
           updated_at: string
           updated_by: string | null
           watermark: boolean
@@ -2693,6 +3160,7 @@ export type Database = {
           require_signature?: boolean
           require_skip_reason?: boolean
           retention_days?: number
+          store_id?: string
           updated_at?: string
           updated_by?: string | null
           watermark?: boolean
@@ -2721,6 +3189,7 @@ export type Database = {
           require_signature?: boolean
           require_skip_reason?: boolean
           retention_days?: number
+          store_id?: string
           updated_at?: string
           updated_by?: string | null
           watermark?: boolean
@@ -2728,7 +3197,15 @@ export type Database = {
           watermark_show_order?: boolean
           watermark_show_time?: boolean
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "proof_of_delivery_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       push_automations: {
         Row: {
@@ -2742,6 +3219,7 @@ export type Database = {
           kind: string
           last_run_at: string | null
           name: string | null
+          store_id: string
           title: string
           updated_at: string
           url: string | null
@@ -2757,6 +3235,7 @@ export type Database = {
           kind: string
           last_run_at?: string | null
           name?: string | null
+          store_id?: string
           title: string
           updated_at?: string
           url?: string | null
@@ -2772,11 +3251,20 @@ export type Database = {
           kind?: string
           last_run_at?: string | null
           name?: string | null
+          store_id?: string
           title?: string
           updated_at?: string
           url?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "push_automations_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       push_campaigns: {
         Row: {
@@ -2794,6 +3282,7 @@ export type Database = {
           sent_at: string | null
           sent_count: number
           status: string
+          store_id: string
           title: string
           url: string | null
         }
@@ -2812,6 +3301,7 @@ export type Database = {
           sent_at?: string | null
           sent_count?: number
           status?: string
+          store_id?: string
           title: string
           url?: string | null
         }
@@ -2830,6 +3320,7 @@ export type Database = {
           sent_at?: string | null
           sent_count?: number
           status?: string
+          store_id?: string
           title?: string
           url?: string | null
         }
@@ -2841,6 +3332,13 @@ export type Database = {
             referencedRelation: "categories"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "push_campaigns_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       push_deliveries: {
@@ -2850,6 +3348,7 @@ export type Database = {
           id: string
           opened_at: string | null
           status: string
+          store_id: string
           subscription_id: string | null
         }
         Insert: {
@@ -2858,6 +3357,7 @@ export type Database = {
           id?: string
           opened_at?: string | null
           status?: string
+          store_id?: string
           subscription_id?: string | null
         }
         Update: {
@@ -2866,6 +3366,7 @@ export type Database = {
           id?: string
           opened_at?: string | null
           status?: string
+          store_id?: string
           subscription_id?: string | null
         }
         Relationships: [
@@ -2881,6 +3382,13 @@ export type Database = {
             columns: ["campaign_id"]
             isOneToOne: false
             referencedRelation: "push_campaigns_public"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "push_deliveries_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
           {
@@ -2900,6 +3408,7 @@ export type Database = {
           id: string
           last_seen_at: string
           p256dh: string
+          store_id: string
           user_agent: string | null
           user_id: string | null
         }
@@ -2910,6 +3419,7 @@ export type Database = {
           id?: string
           last_seen_at?: string
           p256dh: string
+          store_id?: string
           user_agent?: string | null
           user_id?: string | null
         }
@@ -2920,10 +3430,19 @@ export type Database = {
           id?: string
           last_seen_at?: string
           p256dh?: string
+          store_id?: string
           user_agent?: string | null
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pwa_settings: {
         Row: {
@@ -2942,6 +3461,7 @@ export type Database = {
           prefetch_images: boolean
           prefetch_menu_on_load: boolean
           show_install_prompt: boolean
+          store_id: string
           updated_at: string
           updated_by: string | null
         }
@@ -2961,6 +3481,7 @@ export type Database = {
           prefetch_images?: boolean
           prefetch_menu_on_load?: boolean
           show_install_prompt?: boolean
+          store_id?: string
           updated_at?: string
           updated_by?: string | null
         }
@@ -2980,16 +3501,26 @@ export type Database = {
           prefetch_images?: boolean
           prefetch_menu_on_load?: boolean
           show_install_prompt?: boolean
+          store_id?: string
           updated_at?: string
           updated_by?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "pwa_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       referral_codes: {
         Row: {
           code: string
           created_at: string
           id: string
+          store_id: string
           user_id: string
           uses_count: number
         }
@@ -2997,6 +3528,7 @@ export type Database = {
           code: string
           created_at?: string
           id?: string
+          store_id?: string
           user_id: string
           uses_count?: number
         }
@@ -3004,10 +3536,19 @@ export type Database = {
           code?: string
           created_at?: string
           id?: string
+          store_id?: string
           user_id?: string
           uses_count?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "referral_codes_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       referral_events: {
         Row: {
@@ -3021,6 +3562,7 @@ export type Database = {
           referrer_user_id: string
           rewarded_at: string | null
           status: string
+          store_id: string
         }
         Insert: {
           code: string
@@ -3033,6 +3575,7 @@ export type Database = {
           referrer_user_id: string
           rewarded_at?: string | null
           status?: string
+          store_id?: string
         }
         Update: {
           code?: string
@@ -3045,6 +3588,7 @@ export type Database = {
           referrer_user_id?: string
           rewarded_at?: string | null
           status?: string
+          store_id?: string
         }
         Relationships: [
           {
@@ -3075,6 +3619,13 @@ export type Database = {
             referencedRelation: "promo_coupons"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "referral_events_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       referral_settings: {
@@ -3091,6 +3642,7 @@ export type Database = {
           referrer_min_order: number
           require_first_order: boolean
           share_message: string
+          store_id: string
           updated_at: string
         }
         Insert: {
@@ -3106,6 +3658,7 @@ export type Database = {
           referrer_min_order?: number
           require_first_order?: boolean
           share_message?: string
+          store_id?: string
           updated_at?: string
         }
         Update: {
@@ -3121,9 +3674,18 @@ export type Database = {
           referrer_min_order?: number
           require_first_order?: boolean
           share_message?: string
+          store_id?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "referral_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       restaurant_tables: {
         Row: {
@@ -3139,6 +3701,7 @@ export type Database = {
           pos_y: number | null
           seats: number
           status: string
+          store_id: string
           updated_at: string
           waiter_id: string | null
           zone: string
@@ -3156,6 +3719,7 @@ export type Database = {
           pos_y?: number | null
           seats?: number
           status?: string
+          store_id?: string
           updated_at?: string
           waiter_id?: string | null
           zone?: string
@@ -3173,11 +3737,19 @@ export type Database = {
           pos_y?: number | null
           seats?: number
           status?: string
+          store_id?: string
           updated_at?: string
           waiter_id?: string | null
           zone?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "restaurant_tables_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "restaurant_tables_waiter_id_fkey"
             columns: ["waiter_id"]
@@ -3191,16 +3763,19 @@ export type Database = {
         Row: {
           created_at: string
           review_id: string
+          store_id: string
           user_id: string
         }
         Insert: {
           created_at?: string
           review_id: string
+          store_id?: string
           user_id: string
         }
         Update: {
           created_at?: string
           review_id?: string
+          store_id?: string
           user_id?: string
         }
         Relationships: [
@@ -3209,6 +3784,13 @@ export type Database = {
             columns: ["review_id"]
             isOneToOne: false
             referencedRelation: "reviews"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "review_helpful_votes_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -3237,6 +3819,7 @@ export type Database = {
           show_reply: boolean
           show_reviewer_name: boolean
           show_verified_badge: boolean
+          store_id: string
           updated_at: string
           updated_by: string | null
         }
@@ -3263,6 +3846,7 @@ export type Database = {
           show_reply?: boolean
           show_reviewer_name?: boolean
           show_verified_badge?: boolean
+          store_id?: string
           updated_at?: string
           updated_by?: string | null
         }
@@ -3289,10 +3873,19 @@ export type Database = {
           show_reply?: boolean
           show_reviewer_name?: boolean
           show_verified_badge?: boolean
+          store_id?: string
           updated_at?: string
           updated_by?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "review_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       reviews: {
         Row: {
@@ -3315,6 +3908,7 @@ export type Database = {
           replied_by: string | null
           reply: string | null
           status: Database["public"]["Enums"]["review_status"]
+          store_id: string
           tags: string[]
           title: string | null
           updated_at: string
@@ -3341,6 +3935,7 @@ export type Database = {
           replied_by?: string | null
           reply?: string | null
           status?: Database["public"]["Enums"]["review_status"]
+          store_id?: string
           tags?: string[]
           title?: string | null
           updated_at?: string
@@ -3367,6 +3962,7 @@ export type Database = {
           replied_by?: string | null
           reply?: string | null
           status?: Database["public"]["Enums"]["review_status"]
+          store_id?: string
           tags?: string[]
           title?: string | null
           updated_at?: string
@@ -3395,6 +3991,13 @@ export type Database = {
             referencedRelation: "products"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "reviews_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       route_optimization_settings: {
@@ -3412,6 +4015,7 @@ export type Database = {
           notify_courier: boolean
           provider: string
           return_to_store: boolean
+          store_id: string
           traffic_mode: string
           travel_mode: string
           units: string
@@ -3431,6 +4035,7 @@ export type Database = {
           notify_courier?: boolean
           provider?: string
           return_to_store?: boolean
+          store_id?: string
           traffic_mode?: string
           travel_mode?: string
           units?: string
@@ -3450,12 +4055,21 @@ export type Database = {
           notify_courier?: boolean
           provider?: string
           return_to_store?: boolean
+          store_id?: string
           traffic_mode?: string
           travel_mode?: string
           units?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "route_optimization_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       route_optimizations: {
         Row: {
@@ -3473,6 +4087,7 @@ export type Database = {
           saved_km: number | null
           saved_min: number | null
           sequence: string[]
+          store_id: string
           total_distance_km: number | null
           total_duration_min: number | null
         }
@@ -3491,6 +4106,7 @@ export type Database = {
           saved_km?: number | null
           saved_min?: number | null
           sequence: string[]
+          store_id?: string
           total_distance_km?: number | null
           total_duration_min?: number | null
         }
@@ -3509,6 +4125,7 @@ export type Database = {
           saved_km?: number | null
           saved_min?: number | null
           sequence?: string[]
+          store_id?: string
           total_distance_km?: number | null
           total_duration_min?: number | null
         }
@@ -3534,6 +4151,13 @@ export type Database = {
             referencedRelation: "order_tracking_public"
             referencedColumns: ["courier_id"]
           },
+          {
+            foreignKeyName: "route_optimizations_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
         ]
       }
       shared_carts: {
@@ -3548,6 +4172,7 @@ export type Database = {
           owner_user_id: string | null
           participants: Json
           status: string
+          store_id: string
           title: string
           token: string
           updated_at: string
@@ -3563,6 +4188,7 @@ export type Database = {
           owner_user_id?: string | null
           participants?: Json
           status?: string
+          store_id?: string
           title?: string
           token: string
           updated_at?: string
@@ -3578,6 +4204,7 @@ export type Database = {
           owner_user_id?: string | null
           participants?: Json
           status?: string
+          store_id?: string
           title?: string
           token?: string
           updated_at?: string
@@ -3595,6 +4222,13 @@ export type Database = {
             columns: ["merged_order_id"]
             isOneToOne: false
             referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "shared_carts_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -3622,6 +4256,7 @@ export type Database = {
           priority: number
           start_hour: number | null
           starts_at: string | null
+          store_id: string
           title: string
           updated_at: string
         }
@@ -3647,6 +4282,7 @@ export type Database = {
           priority?: number
           start_hour?: number | null
           starts_at?: string | null
+          store_id?: string
           title?: string
           updated_at?: string
         }
@@ -3672,10 +4308,19 @@ export type Database = {
           priority?: number
           start_hour?: number | null
           starts_at?: string | null
+          store_id?: string
           title?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "site_popups_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       site_settings: {
         Row: {
@@ -3728,6 +4373,7 @@ export type Database = {
           pricing_fixed_cost_monthly: number | null
           pricing_platform_fee_pct: number | null
           pricing_tax_pct: number | null
+          store_id: string
           store_lat: number | null
           store_lng: number | null
           tagline: string
@@ -3794,6 +4440,7 @@ export type Database = {
           pricing_fixed_cost_monthly?: number | null
           pricing_platform_fee_pct?: number | null
           pricing_tax_pct?: number | null
+          store_id?: string
           store_lat?: number | null
           store_lng?: number | null
           tagline?: string
@@ -3860,6 +4507,7 @@ export type Database = {
           pricing_fixed_cost_monthly?: number | null
           pricing_platform_fee_pct?: number | null
           pricing_tax_pct?: number | null
+          store_id?: string
           store_lat?: number | null
           store_lng?: number | null
           tagline?: string
@@ -3876,7 +4524,15 @@ export type Database = {
           whatsapp?: string
           whatsapp_display?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "site_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       skeleton_settings: {
         Row: {
@@ -3893,6 +4549,7 @@ export type Database = {
           reduce_motion_respect: boolean
           speed_ms: number
           stagger_ms: number
+          store_id: string
           tint: string
           tone: string
           updated_at: string
@@ -3912,6 +4569,7 @@ export type Database = {
           reduce_motion_respect?: boolean
           speed_ms?: number
           stagger_ms?: number
+          store_id?: string
           tint?: string
           tone?: string
           updated_at?: string
@@ -3931,12 +4589,21 @@ export type Database = {
           reduce_motion_respect?: boolean
           speed_ms?: number
           stagger_ms?: number
+          store_id?: string
           tint?: string
           tone?: string
           updated_at?: string
           variant?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "skeleton_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sla_settings: {
         Row: {
@@ -3953,6 +4620,7 @@ export type Database = {
           id: number
           mode: string
           singleton: boolean
+          store_id: string
           updated_at: string
           warn_before_red_pct: number
           yellow_max_entrega: number
@@ -3973,6 +4641,7 @@ export type Database = {
           id?: number
           mode?: string
           singleton?: boolean
+          store_id?: string
           updated_at?: string
           warn_before_red_pct?: number
           yellow_max_entrega?: number
@@ -3993,13 +4662,22 @@ export type Database = {
           id?: number
           mode?: string
           singleton?: boolean
+          store_id?: string
           updated_at?: string
           warn_before_red_pct?: number
           yellow_max_entrega?: number
           yellow_max_mesa?: number
           yellow_max_retirada?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sla_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sound_alert_settings: {
         Row: {
@@ -4011,6 +4689,7 @@ export type Database = {
           quiet_end: string
           quiet_hours_enabled: boolean
           quiet_start: string
+          store_id: string
           updated_at: string
         }
         Insert: {
@@ -4022,6 +4701,7 @@ export type Database = {
           quiet_end?: string
           quiet_hours_enabled?: boolean
           quiet_start?: string
+          store_id?: string
           updated_at?: string
         }
         Update: {
@@ -4033,9 +4713,18 @@ export type Database = {
           quiet_end?: string
           quiet_hours_enabled?: boolean
           quiet_start?: string
+          store_id?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "sound_alert_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sound_alerts: {
         Row: {
@@ -4053,6 +4742,7 @@ export type Database = {
           sort_index: number
           speak_enabled: boolean
           speak_text: string | null
+          store_id: string
           updated_at: string
           volume: number
           waveform: string
@@ -4072,6 +4762,7 @@ export type Database = {
           sort_index?: number
           speak_enabled?: boolean
           speak_text?: string | null
+          store_id?: string
           updated_at?: string
           volume?: number
           waveform?: string
@@ -4091,9 +4782,119 @@ export type Database = {
           sort_index?: number
           speak_enabled?: boolean
           speak_text?: string | null
+          store_id?: string
           updated_at?: string
           volume?: number
           waveform?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sound_alerts_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      store_members: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          id: string
+          invited_by: string | null
+          role: Database["public"]["Enums"]["store_role"]
+          store_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          id?: string
+          invited_by?: string | null
+          role: Database["public"]["Enums"]["store_role"]
+          store_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          id?: string
+          invited_by?: string | null
+          role?: Database["public"]["Enums"]["store_role"]
+          store_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "store_members_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      stores: {
+        Row: {
+          activated_at: string | null
+          asaas_api_key: string | null
+          city: string | null
+          commission_pct: number
+          created_at: string
+          id: string
+          logo_url: string | null
+          monthly_fee_brl: number
+          name: string
+          owner_user_id: string | null
+          plan: string
+          platform_asaas_customer_id: string | null
+          slug: string
+          status: string
+          suspended_at: string | null
+          tagline: string | null
+          updated_at: string
+        }
+        Insert: {
+          activated_at?: string | null
+          asaas_api_key?: string | null
+          city?: string | null
+          commission_pct?: number
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          monthly_fee_brl?: number
+          name: string
+          owner_user_id?: string | null
+          plan?: string
+          platform_asaas_customer_id?: string | null
+          slug: string
+          status?: string
+          suspended_at?: string | null
+          tagline?: string | null
+          updated_at?: string
+        }
+        Update: {
+          activated_at?: string | null
+          asaas_api_key?: string | null
+          city?: string | null
+          commission_pct?: number
+          created_at?: string
+          id?: string
+          logo_url?: string | null
+          monthly_fee_brl?: number
+          name?: string
+          owner_user_id?: string | null
+          plan?: string
+          platform_asaas_customer_id?: string | null
+          slug?: string
+          status?: string
+          suspended_at?: string | null
+          tagline?: string | null
+          updated_at?: string
         }
         Relationships: []
       }
@@ -4204,6 +5005,7 @@ export type Database = {
           show_percentile: boolean
           show_rank: boolean
           singleton: boolean
+          store_id: string
           tiers: Json
           top_badge_percent: number
           updated_at: string
@@ -4221,6 +5023,7 @@ export type Database = {
           show_percentile?: boolean
           show_rank?: boolean
           singleton?: boolean
+          store_id?: string
           tiers?: Json
           top_badge_percent?: number
           updated_at?: string
@@ -4238,11 +5041,20 @@ export type Database = {
           show_percentile?: boolean
           show_rank?: boolean
           singleton?: boolean
+          store_id?: string
           tiers?: Json
           top_badge_percent?: number
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "vip_ranking_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       voice_copilot_settings: {
         Row: {
@@ -4255,6 +5067,7 @@ export type Database = {
           language: string
           push_to_talk: boolean
           silence_ms: number
+          store_id: string
           stt_model: string
           tts_reply: boolean
           tts_speed: number
@@ -4273,6 +5086,7 @@ export type Database = {
           language?: string
           push_to_talk?: boolean
           silence_ms?: number
+          store_id?: string
           stt_model?: string
           tts_reply?: boolean
           tts_speed?: number
@@ -4291,6 +5105,7 @@ export type Database = {
           language?: string
           push_to_talk?: boolean
           silence_ms?: number
+          store_id?: string
           stt_model?: string
           tts_reply?: boolean
           tts_speed?: number
@@ -4299,7 +5114,15 @@ export type Database = {
           user_id?: string
           wake_word?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "voice_copilot_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       waiters: {
         Row: {
@@ -4313,6 +5136,7 @@ export type Database = {
           name: string
           note: string | null
           phone: string | null
+          store_id: string
           updated_at: string
         }
         Insert: {
@@ -4326,6 +5150,7 @@ export type Database = {
           name: string
           note?: string | null
           phone?: string | null
+          store_id?: string
           updated_at?: string
         }
         Update: {
@@ -4339,9 +5164,18 @@ export type Database = {
           name?: string
           note?: string | null
           phone?: string | null
+          store_id?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "waiters_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       whatsapp_ai_logs: {
         Row: {
@@ -4354,6 +5188,7 @@ export type Database = {
           latency_ms: number | null
           model: string | null
           phone: string | null
+          store_id: string
           tools_used: Json
           user_message: string | null
         }
@@ -4367,6 +5202,7 @@ export type Database = {
           latency_ms?: number | null
           model?: string | null
           phone?: string | null
+          store_id?: string
           tools_used?: Json
           user_message?: string | null
         }
@@ -4380,6 +5216,7 @@ export type Database = {
           latency_ms?: number | null
           model?: string | null
           phone?: string | null
+          store_id?: string
           tools_used?: Json
           user_message?: string | null
         }
@@ -4389,6 +5226,13 @@ export type Database = {
             columns: ["conversation_id"]
             isOneToOne: false
             referencedRelation: "whatsapp_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "whatsapp_ai_logs_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -4415,6 +5259,7 @@ export type Database = {
           pause_after_human_min: number
           reply_delay_ms: number
           send_greeting: boolean
+          store_id: string
           system_prompt: string
           updated_at: string
         }
@@ -4439,6 +5284,7 @@ export type Database = {
           pause_after_human_min?: number
           reply_delay_ms?: number
           send_greeting?: boolean
+          store_id?: string
           system_prompt?: string
           updated_at?: string
         }
@@ -4463,10 +5309,19 @@ export type Database = {
           pause_after_human_min?: number
           reply_delay_ms?: number
           send_greeting?: boolean
+          store_id?: string
           system_prompt?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_ai_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       whatsapp_conversations: {
         Row: {
@@ -4481,6 +5336,7 @@ export type Database = {
           last_message_preview: string | null
           phone: string
           profile_pic_url: string | null
+          store_id: string
           unread_count: number
           updated_at: string
           user_id: string | null
@@ -4497,6 +5353,7 @@ export type Database = {
           last_message_preview?: string | null
           phone: string
           profile_pic_url?: string | null
+          store_id?: string
           unread_count?: number
           updated_at?: string
           user_id?: string | null
@@ -4513,11 +5370,20 @@ export type Database = {
           last_message_preview?: string | null
           phone?: string
           profile_pic_url?: string | null
+          store_id?: string
           unread_count?: number
           updated_at?: string
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_conversations_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       whatsapp_ingest_logs: {
         Row: {
@@ -4533,6 +5399,7 @@ export type Database = {
           preview: string | null
           source: string
           status: string
+          store_id: string
         }
         Insert: {
           created_at?: string
@@ -4547,6 +5414,7 @@ export type Database = {
           preview?: string | null
           source?: string
           status: string
+          store_id?: string
         }
         Update: {
           created_at?: string
@@ -4561,8 +5429,17 @@ export type Database = {
           preview?: string | null
           source?: string
           status?: string
+          store_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_ingest_logs_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       whatsapp_messages: {
         Row: {
@@ -4579,6 +5456,7 @@ export type Database = {
           read_at: string | null
           sent_by: string
           status: string | null
+          store_id: string
           transcript: string | null
           type: string
         }
@@ -4596,6 +5474,7 @@ export type Database = {
           read_at?: string | null
           sent_by?: string
           status?: string | null
+          store_id?: string
           transcript?: string | null
           type?: string
         }
@@ -4613,6 +5492,7 @@ export type Database = {
           read_at?: string | null
           sent_by?: string
           status?: string | null
+          store_id?: string
           transcript?: string | null
           type?: string
         }
@@ -4622,6 +5502,13 @@ export type Database = {
             columns: ["conversation_id"]
             isOneToOne: false
             referencedRelation: "whatsapp_conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "whatsapp_messages_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
             referencedColumns: ["id"]
           },
         ]
@@ -4642,6 +5529,7 @@ export type Database = {
           phone: string | null
           push_ok: boolean | null
           status: string
+          store_id: string
           triggered_by: string
           triggered_user: string | null
           user_id: string
@@ -4662,6 +5550,7 @@ export type Database = {
           phone?: string | null
           push_ok?: boolean | null
           status: string
+          store_id?: string
           triggered_by?: string
           triggered_user?: string | null
           user_id: string
@@ -4682,12 +5571,21 @@ export type Database = {
           phone?: string | null
           push_ok?: boolean | null
           status?: string
+          store_id?: string
           triggered_by?: string
           triggered_user?: string | null
           user_id?: string
           whatsapp_ok?: boolean | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "winback_sends_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       winback_settings: {
         Row: {
@@ -4716,6 +5614,7 @@ export type Database = {
           send_minute: number
           send_push: boolean
           send_whatsapp: boolean
+          store_id: string
           timezone: string
           updated_at: string
           validity_days: number
@@ -4747,6 +5646,7 @@ export type Database = {
           send_minute?: number
           send_push?: boolean
           send_whatsapp?: boolean
+          store_id?: string
           timezone?: string
           updated_at?: string
           validity_days?: number
@@ -4778,12 +5678,21 @@ export type Database = {
           send_minute?: number
           send_push?: boolean
           send_whatsapp?: boolean
+          store_id?: string
           timezone?: string
           updated_at?: string
           validity_days?: number
           weekdays?: number[]
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "winback_settings_store_id_fkey"
+            columns: ["store_id"]
+            isOneToOne: false
+            referencedRelation: "stores"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
@@ -5213,6 +6122,7 @@ export type Database = {
           push_auto: boolean
           push_body: string
           push_title: string
+          store_id: string
           updated_at: string
           validity_days: number
           validity_mode: string
@@ -5277,6 +6187,7 @@ export type Database = {
           sent_at: string | null
           sent_count: number
           status: string
+          store_id: string
           title: string
           url: string | null
         }[]
@@ -5381,6 +6292,7 @@ export type Database = {
           push_auto: boolean
           push_body: string
           push_title: string
+          store_id: string
           updated_at: string
           validity_days: number
           validity_mode: string
@@ -5412,6 +6324,7 @@ export type Database = {
           send_minute: number
           send_pdf: boolean
           send_text_summary: boolean
+          store_id: string
           timezone: string
           updated_at: string
           weekdays: number[]
@@ -5439,6 +6352,7 @@ export type Database = {
           referrer_min_order: number
           require_first_order: boolean
           share_message: string
+          store_id: string
           updated_at: string
         }
         SetofOptions: {
@@ -5487,6 +6401,7 @@ export type Database = {
           operator_id: string | null
           operator_name: string | null
           status: string
+          store_id: string
           terminal: string | null
           updated_at: string
         }
@@ -5536,6 +6451,8 @@ export type Database = {
         Returns: string
       }
       current_courier_id: { Args: never; Returns: string }
+      current_store_ids: { Args: never; Returns: string[] }
+      default_store_id: { Args: never; Returns: string }
       get_birthday_gift_status: {
         Args: never
         Returns: {
@@ -5605,6 +6522,7 @@ export type Database = {
           operator_id: string | null
           operator_name: string | null
           status: string
+          store_id: string
           terminal: string | null
           updated_at: string
         }
@@ -5715,6 +6633,11 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_platform_admin: { Args: never; Returns: boolean }
+      is_store_member: {
+        Args: { _min_role?: string; _store: string }
+        Returns: boolean
+      }
       link_courier_to_user: {
         Args: { _courier_id: string; _user_id: string }
         Returns: Json
@@ -5788,8 +6711,23 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "user" | "manager" | "staff" | "kitchen" | "delivery"
+      app_role:
+        | "admin"
+        | "user"
+        | "manager"
+        | "staff"
+        | "kitchen"
+        | "delivery"
+        | "super_admin"
+        | "platform_support"
       review_status: "published" | "hidden" | "pending"
+      store_role:
+        | "owner"
+        | "manager"
+        | "staff"
+        | "cashier"
+        | "waiter"
+        | "delivery"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -5917,8 +6855,25 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "user", "manager", "staff", "kitchen", "delivery"],
+      app_role: [
+        "admin",
+        "user",
+        "manager",
+        "staff",
+        "kitchen",
+        "delivery",
+        "super_admin",
+        "platform_support",
+      ],
       review_status: ["published", "hidden", "pending"],
+      store_role: [
+        "owner",
+        "manager",
+        "staff",
+        "cashier",
+        "waiter",
+        "delivery",
+      ],
     },
   },
 } as const
