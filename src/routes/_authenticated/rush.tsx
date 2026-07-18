@@ -560,10 +560,12 @@ function RushPage() {
   const toggleStore = async () => {
     if (!settings) return;
     const next = settings.openOverride === "closed" ? "auto" : "closed";
-    const { error } = await supabase
-      .from("site_settings")
-      .update({ open_override: next })
-      .eq("id", 1);
+    try {
+      await updateSettings.mutateAsync({ open_override: next });
+    } catch (e) {
+      toast.error("Erro: " + (e instanceof Error ? e.message : String(e)));
+      return;
+    }
     if (error) {
       toast.error("Erro: " + error.message);
       return;
