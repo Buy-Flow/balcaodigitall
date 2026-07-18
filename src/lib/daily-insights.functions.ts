@@ -3,6 +3,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { getCurrentStoreId } from "./tenant.server";
 
 const SettingsPatch = z.object({
   enabled: z.boolean().optional(),
