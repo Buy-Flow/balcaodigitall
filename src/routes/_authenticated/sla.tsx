@@ -46,6 +46,7 @@ const MODES: { key: "entrega" | "retirada" | "mesa"; label: string; icon: any }[
 ];
 
 function SlaAdminPage() {
+  const storeId = useStoreId();
   const [settings, setSettings] = useState<SlaSettings>(DEFAULT_SLA);
   const [history, setHistory] = useState<SlaHistoryRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -55,9 +56,14 @@ function SlaAdminPage() {
 
   useEffect(() => {
     let alive = true;
+    setLoading(true);
     (async () => {
-      const { data } = await supabase.from("sla_settings").select("*").eq("id", 1).maybeSingle();
-      if (alive && data) setSettings({ ...DEFAULT_SLA, ...(data as any) });
+      const { data } = await supabase
+        .from("sla_settings")
+        .select("*")
+        .eq("store_id", storeId)
+        .maybeSingle();
+      if (alive) setSettings(data ? { ...DEFAULT_SLA, ...(data as any) } : DEFAULT_SLA);
       const { data: h } = await supabase.rpc("get_sla_history", {
         lookback_days: (data as any)?.historical_lookback_days ?? 30,
       });
@@ -67,7 +73,7 @@ function SlaAdminPage() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [storeId]);
 
   const historyMap = useMemo(() => {
     const map: Record<string, SlaHistoryRow> = {};
@@ -79,25 +85,26 @@ function SlaAdminPage() {
 
   const save = async () => {
     setSaving(true);
+    const payload = {
+      store_id: storeId,
+      enabled: settings.enabled,
+      mode: settings.mode,
+      green_max_entrega: settings.green_max_entrega,
+      yellow_max_entrega: settings.yellow_max_entrega,
+      green_max_retirada: settings.green_max_retirada,
+      yellow_max_retirada: settings.yellow_max_retirada,
+      green_max_mesa: settings.green_max_mesa,
+      yellow_max_mesa: settings.yellow_max_mesa,
+      historical_green_factor: settings.historical_green_factor,
+      historical_yellow_factor: settings.historical_yellow_factor,
+      historical_lookback_days: settings.historical_lookback_days,
+      warn_before_red_pct: settings.warn_before_red_pct,
+      auto_notify_admin: settings.auto_notify_admin,
+      auto_notify_on: settings.auto_notify_on,
+    };
     const { error } = await supabase
       .from("sla_settings")
-      .update({
-        enabled: settings.enabled,
-        mode: settings.mode,
-        green_max_entrega: settings.green_max_entrega,
-        yellow_max_entrega: settings.yellow_max_entrega,
-        green_max_retirada: settings.green_max_retirada,
-        yellow_max_retirada: settings.yellow_max_retirada,
-        green_max_mesa: settings.green_max_mesa,
-        yellow_max_mesa: settings.yellow_max_mesa,
-        historical_green_factor: settings.historical_green_factor,
-        historical_yellow_factor: settings.historical_yellow_factor,
-        historical_lookback_days: settings.historical_lookback_days,
-        warn_before_red_pct: settings.warn_before_red_pct,
-        auto_notify_admin: settings.auto_notify_admin,
-        auto_notify_on: settings.auto_notify_on,
-      })
-      .eq("id", 1);
+      .upsert(payload, { onConflict: "store_id" });
     setSaving(false);
     if (error) toast.error(error.message);
     else toast.success("SLA salvo. Aplicando ao vivo em todas as telas.");
