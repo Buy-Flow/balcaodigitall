@@ -179,7 +179,7 @@ export function useSlaSettings() {
       alive = false;
       supabase.removeChannel(ch);
     };
-  }, []);
+  }, [storeId]);
 
   return { settings, history, loading };
 }
