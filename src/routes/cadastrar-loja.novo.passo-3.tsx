@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, ArrowRight, Check, CreditCard, Loader2, Sparkles, Zap } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { createStore } from "@/lib/stores.functions";
 
 export const Route = createFileRoute("/cadastrar-loja/novo/passo-3")({
   ssr: false,
