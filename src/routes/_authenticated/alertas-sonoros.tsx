@@ -123,15 +123,15 @@ function AlertasSonorosPage() {
     setSaving("__global__");
     const { error } = await supabase
       .from("sound_alert_settings" as never)
-      .update({
+      .upsert({
+        store_id: storeId,
         enabled: global.enabled,
         master_volume: global.master_volume,
         quiet_hours_enabled: global.quiet_hours_enabled,
         quiet_start: global.quiet_start,
         quiet_end: global.quiet_end,
         late_after_minutes: global.late_after_minutes,
-      } as never)
-      .eq("id" as never, 1);
+      } as never, { onConflict: "store_id" } as never);
     setSaving(null);
     if (error) toast.error("Erro ao salvar", { description: error.message });
     else toast.success("Configuração global salva");
