@@ -128,8 +128,7 @@ function PrePreparoPage() {
     setSavingSettings(true);
     const { error } = await supabase
       .from("prep_forecast_settings")
-      .update(settings as any)
-      .eq("id", 1);
+      .upsert({ ...(settings as any), store_id: storeId }, { onConflict: "store_id" });
     setSavingSettings(false);
     if (error) toast.error(error.message);
     else toast.success("Configurações salvas");
