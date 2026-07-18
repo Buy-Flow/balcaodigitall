@@ -139,6 +139,7 @@ const KIND_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 function PrintCenterPage() {
+  const storeId = useStoreId();
   const [settings, setSettings] = useState<PrintSettings | null>(null);
   const [site, setSite] = useState<SiteSettings | null>(null);
   const [orders, setOrders] = useState<OrderRow[]>([]);
