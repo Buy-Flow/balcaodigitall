@@ -181,15 +181,7 @@ function WizardNovoLoja() {
     }
     if (slugStatus.state !== "ok") return;
     setSubmitting(true);
-    // Passo 2 vem no próximo micro-passo. Aqui só travamos o estado e simulamos avanço.
-    // (Ainda não navegamos porque a rota /cadastrar-loja/novo/passo-2 será criada no próximo passo.)
-    window.setTimeout(() => {
-      setSubmitting(false);
-      // TODO próximo passo: navigate({ to: "/cadastrar-loja/novo/passo-2" });
-      alert(
-        "Passo 1 salvo com sucesso.\n\nO passo 2 (contato) será construído no próximo micro-passo do protocolo.",
-      );
-    }, 400);
+    navigate({ to: "/cadastrar-loja/novo/passo-2" });
   };
 
   if (!authChecked) {
