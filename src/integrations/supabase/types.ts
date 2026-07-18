@@ -7026,8 +7026,8 @@ export type Database = {
         Returns: string
       }
       current_courier_id: { Args: never; Returns: string }
+      current_store_id: { Args: never; Returns: string }
       current_store_ids: { Args: never; Returns: string[] }
-      default_store_id: { Args: never; Returns: string }
       get_birthday_gift_status: {
         Args: never
         Returns: {
