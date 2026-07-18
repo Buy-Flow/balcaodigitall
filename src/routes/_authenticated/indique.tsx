@@ -121,6 +121,7 @@ function Section({
 }
 
 function IndiquePage() {
+  const storeId = useStoreId();
   const [code, setCode] = useState<string | null>(null);
   const [refs, setRefs] = useState<Referral[]>([]);
   const [settings, setSettings] = useState<Settings | null>(null);
