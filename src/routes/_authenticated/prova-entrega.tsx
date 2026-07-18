@@ -74,6 +74,7 @@ type Stats = {
 };
 
 function ProvaEntregaPage() {
+  const storeId = useStoreId();
   const [settings, setSettings] = useState<Settings | null>(null);
   const [saving, setSaving] = useState(false);
   const [stats, setStats] = useState<Stats | null>(null);
