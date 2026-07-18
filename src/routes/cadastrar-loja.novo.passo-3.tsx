@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { ArrowLeft, ArrowRight, Check, CreditCard, Loader2, Sparkles, Zap } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { createStore } from "@/lib/stores.functions";
 
 export const Route = createFileRoute("/cadastrar-loja/novo/passo-3")({
   ssr: false,
@@ -163,21 +166,91 @@ function WizardPasso3() {
     [data.plan],
   );
 
-  const onSubmit = (e: React.FormEvent) => {
+  const createStoreFn = useServerFn(createStore);
+
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting) return;
     setSubmitting(true);
-    // Persistência final da escolha; Passo 4 (criação no BD) virá no próximo micro-passo.
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch {
       /* ignore */
     }
-    window.setTimeout(() => {
+
+    // Recompõe payload dos 3 passos.
+    let step1: { name?: string; slug?: string; city?: string } = {};
+    let step2:
+      | {
+          whatsapp?: string;
+          cep?: string;
+          street?: string;
+          number?: string;
+          complement?: string;
+          neighborhood?: string;
+          city?: string;
+          state?: string;
+        }
+      | undefined;
+    try {
+      step1 = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY_STEP1) ?? "{}");
+      step2 = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY_STEP2) ?? "{}");
+    } catch {
+      toast.error("Dados do cadastro corrompidos. Refaça os passos.");
       setSubmitting(false);
-      alert(
-        `Plano selecionado: ${selected.name}.\n\nO Passo 4 (criação da loja no banco) será construído no próximo micro-passo.`,
-      );
-    }, 250);
+      navigate({ to: "/cadastrar-loja/novo" });
+      return;
+    }
+
+    if (!step1.name || !step1.slug || !step2 || !step2.whatsapp || !step2.cep) {
+      toast.error("Faltam dados dos passos anteriores.");
+      setSubmitting(false);
+      navigate({ to: "/cadastrar-loja/novo" });
+      return;
+    }
+
+    try {
+      const result = await createStoreFn({
+        data: {
+          name: step1.name,
+          slug: step1.slug,
+          city: step1.city ?? "",
+          tagline: "",
+          plan: data.plan,
+          contact: {
+            whatsapp: step2.whatsapp!,
+            cep: step2.cep!,
+            street: step2.street!,
+            number: step2.number!,
+            complement: step2.complement ?? "",
+            neighborhood: step2.neighborhood!,
+            city: step2.city!,
+            state: step2.state!,
+          },
+        },
+      });
+
+      // Limpa estado do onboarding
+      try {
+        window.sessionStorage.removeItem(STORAGE_KEY_STEP1);
+        window.sessionStorage.removeItem(STORAGE_KEY_STEP2);
+        window.sessionStorage.removeItem(STORAGE_KEY);
+      } catch {
+        /* ignore */
+      }
+
+      if (result.alreadyExisted) {
+        toast.success("Você já tinha uma loja — abrindo o painel.");
+      } else {
+        toast.success("Loja criada com sucesso! Bem-vindo ao Balcão Digital 🎉");
+      }
+      navigate({ to: "/admin" });
+    } catch (err) {
+      const message =
+        err instanceof Error ? err.message : "Não conseguimos criar sua loja. Tente novamente.";
+      toast.error(message);
+      setSubmitting(false);
+    }
   };
 
   if (!authChecked || !gatesOk) {
