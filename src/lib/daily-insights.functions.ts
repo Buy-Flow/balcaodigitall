@@ -79,14 +79,12 @@ export const runDailyInsightsNow = createServerFn({ method: "POST" })
   .inputValidator((raw: unknown) => z.object({ dry_run: z.boolean().optional() }).parse(raw ?? {}))
   .handler(async ({ data, context }) => {
     await assertAdmin(context.supabase, context.userId);
-    const storeId = await getCurrentStoreId(context.supabase);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { runDailyInsights } = await import("./daily-insights.server");
     return await runDailyInsights({
       supabaseAdmin: supabaseAdmin as never,
       triggeredBy: "manual",
       dryRun: data.dry_run ?? false,
-      storeId,
     });
   });
 
