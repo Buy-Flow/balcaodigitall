@@ -234,33 +234,38 @@ function normalizeOptionGroups(raw: unknown): OptionGroup[] | undefined {
   });
 }
 
-export const productsQueryOptions = queryOptions({
-  queryKey: ["products"],
-  queryFn: async () => {
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .eq("active", true)
-      .order("sort_order", { ascending: true })
-      .order("name", { ascending: true });
-    if (error) throw error;
-    if (!data || data.length === 0) return STATIC_PRODUCTS;
-    return data.map((r) => rowToProduct(r as Record<string, unknown>));
-  },
-  staleTime: 60_000,
-});
-
-export function useProducts() {
-  return useQuery(productsQueryOptions);
-}
-
-export function useAllProducts() {
-  return useQuery({
-    queryKey: ["products", "all"],
+export const productsQueryOptions = (storeId: string = MOTHER_STORE_ID) =>
+  queryOptions({
+    queryKey: ["products", storeId],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("products")
         .select("*")
+        .eq("store_id", storeId)
+        .eq("active", true)
+        .order("sort_order", { ascending: true })
+        .order("name", { ascending: true });
+      if (error) throw error;
+      if (!data || data.length === 0) return storeId === MOTHER_STORE_ID ? STATIC_PRODUCTS : [];
+      return data.map((r) => rowToProduct(r as Record<string, unknown>));
+    },
+    staleTime: 60_000,
+  });
+
+export function useProducts() {
+  const storeId = useStoreId();
+  return useQuery(productsQueryOptions(storeId));
+}
+
+export function useAllProducts() {
+  const storeId = useStoreId();
+  return useQuery({
+    queryKey: ["products", storeId, "all"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .eq("store_id", storeId)
         .order("sort_order", { ascending: true })
         .order("name", { ascending: true });
       if (error) throw error;
@@ -269,29 +274,32 @@ export function useAllProducts() {
   });
 }
 
-export const categoriesQueryOptions = queryOptions({
-  queryKey: ["categories"],
-  queryFn: async () => {
-    const { data, error } = await supabase
-      .from("categories")
-      .select("*")
-      .eq("active", true)
-      .order("sort_order", { ascending: true });
-    if (error) throw error;
-    const rows =
-      data && data.length > 0
-        ? data.map((r) => rowToCategory(r as Record<string, unknown>))
-        : STATIC_CATEGORIES.filter((c) => c.id !== "all");
-    return [
-      { id: "all", name: "Tudo", emoji: "✨", image: getStaticCategoryImage("all") || rows[0]?.image || "" } as Category,
-      ...rows,
-    ];
-  },
-  staleTime: 60_000,
-});
+export const categoriesQueryOptions = (storeId: string = MOTHER_STORE_ID) =>
+  queryOptions({
+    queryKey: ["categories", storeId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("categories")
+        .select("*")
+        .eq("store_id", storeId)
+        .eq("active", true)
+        .order("sort_order", { ascending: true });
+      if (error) throw error;
+      const rows =
+        data && data.length > 0
+          ? data.map((r) => rowToCategory(r as Record<string, unknown>))
+          : (storeId === MOTHER_STORE_ID ? STATIC_CATEGORIES.filter((c) => c.id !== "all") : []);
+      return [
+        { id: "all", name: "Tudo", emoji: "✨", image: getStaticCategoryImage("all") || rows[0]?.image || "" } as Category,
+        ...rows,
+      ];
+    },
+    staleTime: 60_000,
+  });
 
 export function useCategories() {
-  return useQuery(categoriesQueryOptions);
+  const storeId = useStoreId();
+  return useQuery(categoriesQueryOptions(storeId));
 }
 
 export const DEFAULT_HOURS: DayHours[] = [
