@@ -73,6 +73,7 @@ const ACCENT: Record<string, string> = {
 };
 
 function AlertasSonorosPage() {
+  const storeId = useStoreId();
   const [alerts, setAlerts] = useState<SoundAlert[]>([]);
   const [global, setGlobal] = useState<SoundGlobalSettings | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
