@@ -27,6 +27,7 @@ import { Route as RastrearTokenRouteImport } from './routes/rastrear.$token'
 import { Route as RCodeRouteImport } from './routes/r.$code'
 import { Route as ProdutoIdRouteImport } from './routes/produto.$id'
 import { Route as PagamentoOrderIdRouteImport } from './routes/pagamento.$orderId'
+import { Route as LojaSlugRouteImport } from './routes/loja.$slug'
 import { Route as CadastrarLojaNovoRouteImport } from './routes/cadastrar-loja.novo'
 import { Route as CTokenRouteImport } from './routes/c.$token'
 import { Route as BlogGelatoVsSorveteRouteImport } from './routes/blog.gelato-vs-sorvete'
@@ -180,6 +181,11 @@ const ProdutoIdRoute = ProdutoIdRouteImport.update({
 const PagamentoOrderIdRoute = PagamentoOrderIdRouteImport.update({
   id: '/pagamento/$orderId',
   path: '/pagamento/$orderId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LojaSlugRoute = LojaSlugRouteImport.update({
+  id: '/loja/$slug',
+  path: '/loja/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CadastrarLojaNovoRoute = CadastrarLojaNovoRouteImport.update({
@@ -591,6 +597,7 @@ export interface FileRoutesByFullPath {
   '/blog/gelato-vs-sorvete': typeof BlogGelatoVsSorveteRoute
   '/c/$token': typeof CTokenRoute
   '/cadastrar-loja/novo': typeof CadastrarLojaNovoRouteWithChildren
+  '/loja/$slug': typeof LojaSlugRoute
   '/pagamento/$orderId': typeof PagamentoOrderIdRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/r/$code': typeof RCodeRoute
@@ -675,6 +682,7 @@ export interface FileRoutesByTo {
   '/blog/gelato-vs-sorvete': typeof BlogGelatoVsSorveteRoute
   '/c/$token': typeof CTokenRoute
   '/cadastrar-loja/novo': typeof CadastrarLojaNovoRouteWithChildren
+  '/loja/$slug': typeof LojaSlugRoute
   '/pagamento/$orderId': typeof PagamentoOrderIdRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/r/$code': typeof RCodeRoute
@@ -761,6 +769,7 @@ export interface FileRoutesById {
   '/blog/gelato-vs-sorvete': typeof BlogGelatoVsSorveteRoute
   '/c/$token': typeof CTokenRoute
   '/cadastrar-loja/novo': typeof CadastrarLojaNovoRouteWithChildren
+  '/loja/$slug': typeof LojaSlugRoute
   '/pagamento/$orderId': typeof PagamentoOrderIdRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/r/$code': typeof RCodeRoute
@@ -847,6 +856,7 @@ export interface FileRouteTypes {
     | '/blog/gelato-vs-sorvete'
     | '/c/$token'
     | '/cadastrar-loja/novo'
+    | '/loja/$slug'
     | '/pagamento/$orderId'
     | '/produto/$id'
     | '/r/$code'
@@ -931,6 +941,7 @@ export interface FileRouteTypes {
     | '/blog/gelato-vs-sorvete'
     | '/c/$token'
     | '/cadastrar-loja/novo'
+    | '/loja/$slug'
     | '/pagamento/$orderId'
     | '/produto/$id'
     | '/r/$code'
@@ -1016,6 +1027,7 @@ export interface FileRouteTypes {
     | '/blog/gelato-vs-sorvete'
     | '/c/$token'
     | '/cadastrar-loja/novo'
+    | '/loja/$slug'
     | '/pagamento/$orderId'
     | '/produto/$id'
     | '/r/$code'
@@ -1055,6 +1067,7 @@ export interface RootRouteChildren {
   ApiCopilotChatRoute: typeof ApiCopilotChatRoute
   BlogGelatoVsSorveteRoute: typeof BlogGelatoVsSorveteRoute
   CTokenRoute: typeof CTokenRoute
+  LojaSlugRoute: typeof LojaSlugRoute
   PagamentoOrderIdRoute: typeof PagamentoOrderIdRoute
   ProdutoIdRoute: typeof ProdutoIdRoute
   RCodeRoute: typeof RCodeRoute
@@ -1197,6 +1210,13 @@ declare module '@tanstack/react-router' {
       path: '/pagamento/$orderId'
       fullPath: '/pagamento/$orderId'
       preLoaderRoute: typeof PagamentoOrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loja/$slug': {
+      id: '/loja/$slug'
+      path: '/loja/$slug'
+      fullPath: '/loja/$slug'
+      preLoaderRoute: typeof LojaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cadastrar-loja/novo': {
@@ -1819,6 +1839,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCopilotChatRoute: ApiCopilotChatRoute,
   BlogGelatoVsSorveteRoute: BlogGelatoVsSorveteRoute,
   CTokenRoute: CTokenRoute,
+  LojaSlugRoute: LojaSlugRoute,
   PagamentoOrderIdRoute: PagamentoOrderIdRoute,
   ProdutoIdRoute: ProdutoIdRoute,
   RCodeRoute: RCodeRoute,
