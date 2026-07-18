@@ -16,6 +16,7 @@ import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as MotoboyRouteImport } from './routes/motoboy'
 import { Route as FinalizarRouteImport } from './routes/finalizar'
 import { Route as CarrinhoRouteImport } from './routes/carrinho'
+import { Route as CadastrarLojaRouteImport } from './routes/cadastrar-loja'
 import { Route as BaixarAppRouteImport } from './routes/baixar-app'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AsaasWebhookRouteImport } from './routes/asaas-webhook'
@@ -26,6 +27,7 @@ import { Route as RastrearTokenRouteImport } from './routes/rastrear.$token'
 import { Route as RCodeRouteImport } from './routes/r.$code'
 import { Route as ProdutoIdRouteImport } from './routes/produto.$id'
 import { Route as PagamentoOrderIdRouteImport } from './routes/pagamento.$orderId'
+import { Route as CadastrarLojaNovoRouteImport } from './routes/cadastrar-loja.novo'
 import { Route as CTokenRouteImport } from './routes/c.$token'
 import { Route as BlogGelatoVsSorveteRouteImport } from './routes/blog.gelato-vs-sorvete'
 import { Route as ApiCopilotChatRouteImport } from './routes/api/copilot-chat'
@@ -124,6 +126,11 @@ const CarrinhoRoute = CarrinhoRouteImport.update({
   path: '/carrinho',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CadastrarLojaRoute = CadastrarLojaRouteImport.update({
+  id: '/cadastrar-loja',
+  path: '/cadastrar-loja',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BaixarAppRoute = BaixarAppRouteImport.update({
   id: '/baixar-app',
   path: '/baixar-app',
@@ -172,6 +179,11 @@ const PagamentoOrderIdRoute = PagamentoOrderIdRouteImport.update({
   id: '/pagamento/$orderId',
   path: '/pagamento/$orderId',
   getParentRoute: () => rootRouteImport,
+} as any)
+const CadastrarLojaNovoRoute = CadastrarLojaNovoRouteImport.update({
+  id: '/novo',
+  path: '/novo',
+  getParentRoute: () => CadastrarLojaRoute,
 } as any)
 const CTokenRoute = CTokenRouteImport.update({
   id: '/c/$token',
@@ -508,6 +520,7 @@ export interface FileRoutesByFullPath {
   '/asaas-webhook': typeof AsaasWebhookRoute
   '/auth': typeof AuthRoute
   '/baixar-app': typeof BaixarAppRoute
+  '/cadastrar-loja': typeof CadastrarLojaRouteWithChildren
   '/carrinho': typeof CarrinhoRoute
   '/finalizar': typeof FinalizarRoute
   '/motoboy': typeof MotoboyRoute
@@ -565,6 +578,7 @@ export interface FileRoutesByFullPath {
   '/api/copilot-chat': typeof ApiCopilotChatRoute
   '/blog/gelato-vs-sorvete': typeof BlogGelatoVsSorveteRoute
   '/c/$token': typeof CTokenRoute
+  '/cadastrar-loja/novo': typeof CadastrarLojaNovoRoute
   '/pagamento/$orderId': typeof PagamentoOrderIdRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/r/$code': typeof RCodeRoute
@@ -588,6 +602,7 @@ export interface FileRoutesByTo {
   '/asaas-webhook': typeof AsaasWebhookRoute
   '/auth': typeof AuthRoute
   '/baixar-app': typeof BaixarAppRoute
+  '/cadastrar-loja': typeof CadastrarLojaRouteWithChildren
   '/carrinho': typeof CarrinhoRoute
   '/finalizar': typeof FinalizarRoute
   '/motoboy': typeof MotoboyRoute
@@ -645,6 +660,7 @@ export interface FileRoutesByTo {
   '/api/copilot-chat': typeof ApiCopilotChatRoute
   '/blog/gelato-vs-sorvete': typeof BlogGelatoVsSorveteRoute
   '/c/$token': typeof CTokenRoute
+  '/cadastrar-loja/novo': typeof CadastrarLojaNovoRoute
   '/pagamento/$orderId': typeof PagamentoOrderIdRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/r/$code': typeof RCodeRoute
@@ -670,6 +686,7 @@ export interface FileRoutesById {
   '/asaas-webhook': typeof AsaasWebhookRoute
   '/auth': typeof AuthRoute
   '/baixar-app': typeof BaixarAppRoute
+  '/cadastrar-loja': typeof CadastrarLojaRouteWithChildren
   '/carrinho': typeof CarrinhoRoute
   '/finalizar': typeof FinalizarRoute
   '/motoboy': typeof MotoboyRoute
@@ -727,6 +744,7 @@ export interface FileRoutesById {
   '/api/copilot-chat': typeof ApiCopilotChatRoute
   '/blog/gelato-vs-sorvete': typeof BlogGelatoVsSorveteRoute
   '/c/$token': typeof CTokenRoute
+  '/cadastrar-loja/novo': typeof CadastrarLojaNovoRoute
   '/pagamento/$orderId': typeof PagamentoOrderIdRoute
   '/produto/$id': typeof ProdutoIdRoute
   '/r/$code': typeof RCodeRoute
@@ -752,6 +770,7 @@ export interface FileRouteTypes {
     | '/asaas-webhook'
     | '/auth'
     | '/baixar-app'
+    | '/cadastrar-loja'
     | '/carrinho'
     | '/finalizar'
     | '/motoboy'
@@ -809,6 +828,7 @@ export interface FileRouteTypes {
     | '/api/copilot-chat'
     | '/blog/gelato-vs-sorvete'
     | '/c/$token'
+    | '/cadastrar-loja/novo'
     | '/pagamento/$orderId'
     | '/produto/$id'
     | '/r/$code'
@@ -832,6 +852,7 @@ export interface FileRouteTypes {
     | '/asaas-webhook'
     | '/auth'
     | '/baixar-app'
+    | '/cadastrar-loja'
     | '/carrinho'
     | '/finalizar'
     | '/motoboy'
@@ -889,6 +910,7 @@ export interface FileRouteTypes {
     | '/api/copilot-chat'
     | '/blog/gelato-vs-sorvete'
     | '/c/$token'
+    | '/cadastrar-loja/novo'
     | '/pagamento/$orderId'
     | '/produto/$id'
     | '/r/$code'
@@ -913,6 +935,7 @@ export interface FileRouteTypes {
     | '/asaas-webhook'
     | '/auth'
     | '/baixar-app'
+    | '/cadastrar-loja'
     | '/carrinho'
     | '/finalizar'
     | '/motoboy'
@@ -970,6 +993,7 @@ export interface FileRouteTypes {
     | '/api/copilot-chat'
     | '/blog/gelato-vs-sorvete'
     | '/c/$token'
+    | '/cadastrar-loja/novo'
     | '/pagamento/$orderId'
     | '/produto/$id'
     | '/r/$code'
@@ -995,6 +1019,7 @@ export interface RootRouteChildren {
   AsaasWebhookRoute: typeof AsaasWebhookRoute
   AuthRoute: typeof AuthRoute
   BaixarAppRoute: typeof BaixarAppRoute
+  CadastrarLojaRoute: typeof CadastrarLojaRouteWithChildren
   CarrinhoRoute: typeof CarrinhoRoute
   FinalizarRoute: typeof FinalizarRoute
   MotoboyRoute: typeof MotoboyRoute
@@ -1073,6 +1098,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CarrinhoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cadastrar-loja': {
+      id: '/cadastrar-loja'
+      path: '/cadastrar-loja'
+      fullPath: '/cadastrar-loja'
+      preLoaderRoute: typeof CadastrarLojaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/baixar-app': {
       id: '/baixar-app'
       path: '/baixar-app'
@@ -1142,6 +1174,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/pagamento/$orderId'
       preLoaderRoute: typeof PagamentoOrderIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/cadastrar-loja/novo': {
+      id: '/cadastrar-loja/novo'
+      path: '/novo'
+      fullPath: '/cadastrar-loja/novo'
+      preLoaderRoute: typeof CadastrarLojaNovoRouteImport
+      parentRoute: typeof CadastrarLojaRoute
     }
     '/c/$token': {
       id: '/c/$token'
@@ -1685,6 +1724,18 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface CadastrarLojaRouteChildren {
+  CadastrarLojaNovoRoute: typeof CadastrarLojaNovoRoute
+}
+
+const CadastrarLojaRouteChildren: CadastrarLojaRouteChildren = {
+  CadastrarLojaNovoRoute: CadastrarLojaNovoRoute,
+}
+
+const CadastrarLojaRouteWithChildren = CadastrarLojaRoute._addFileChildren(
+  CadastrarLojaRouteChildren,
+)
+
 interface ApiPublicWhatsappWebhookRouteChildren {
   ApiPublicWhatsappWebhookEventRoute: typeof ApiPublicWhatsappWebhookEventRoute
 }
@@ -1705,6 +1756,7 @@ const rootRouteChildren: RootRouteChildren = {
   AsaasWebhookRoute: AsaasWebhookRoute,
   AuthRoute: AuthRoute,
   BaixarAppRoute: BaixarAppRoute,
+  CadastrarLojaRoute: CadastrarLojaRouteWithChildren,
   CarrinhoRoute: CarrinhoRoute,
   FinalizarRoute: FinalizarRoute,
   MotoboyRoute: MotoboyRoute,
@@ -1734,13 +1786,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
