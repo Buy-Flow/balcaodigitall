@@ -158,10 +158,11 @@ function PrintCenterPage() {
   const load = async () => {
     setLoading(true);
     const [ps, ss, ord, jb, pr] = await Promise.all([
-      supabase.from("print_settings").select("*").eq("id", 1).maybeSingle(),
+      supabase.from("print_settings").select("*").eq("store_id", storeId).maybeSingle(),
       supabase
         .from("site_settings")
         .select("name,address,city,whatsapp,whatsapp_display,logo_url")
+        .eq("store_id", storeId)
         .maybeSingle(),
       supabase
         .from("orders")
