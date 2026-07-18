@@ -92,11 +92,11 @@ function IndicacoesAdmin() {
 
   const load = async () => {
     const [cfg, list] = await Promise.all([
-      (supabase.from as unknown as (t: string) => { select: (c: string) => { eq: (a: string, b: number) => { maybeSingle: () => Promise<{ data: Settings | null }> } } })(
+      (supabase.from as unknown as (t: string) => { select: (c: string) => { eq: (a: string, b: string) => { maybeSingle: () => Promise<{ data: Settings | null }> } } })(
         "referral_settings",
       )
         .select("*")
-        .eq("id", 1)
+        .eq("store_id", storeId)
         .maybeSingle(),
       sb.rpc("admin_list_referrals", { _limit: 200 }),
     ]);
