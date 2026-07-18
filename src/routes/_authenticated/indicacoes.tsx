@@ -84,6 +84,7 @@ const selectClass =
   "w-full h-10 rounded-md bg-white/5 border border-white/15 text-white px-3 text-sm focus:outline-none focus:border-fuchsia-400";
 
 function IndicacoesAdmin() {
+  const storeId = useStoreId();
   const [s, setS] = useState<Settings | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
   const [saving, setSaving] = useState(false);
