@@ -5473,7 +5473,7 @@ export type Database = {
           show_leaderboard: boolean
           show_percentile: boolean
           show_rank: boolean
-          singleton: boolean
+          singleton: boolean | null
           store_id: string
           tiers: Json
           top_badge_percent: number
@@ -5491,7 +5491,7 @@ export type Database = {
           show_leaderboard?: boolean
           show_percentile?: boolean
           show_rank?: boolean
-          singleton?: boolean
+          singleton?: boolean | null
           store_id?: string
           tiers?: Json
           top_badge_percent?: number
@@ -5509,7 +5509,7 @@ export type Database = {
           show_leaderboard?: boolean
           show_percentile?: boolean
           show_rank?: boolean
-          singleton?: boolean
+          singleton?: boolean | null
           store_id?: string
           tiers?: Json
           top_badge_percent?: number
@@ -7157,6 +7157,10 @@ export type Database = {
       }
       set_courier_status: { Args: { _status: string }; Returns: Json }
       set_pix_key: { Args: { _val: string }; Returns: undefined }
+      tg_bootstrap_store_settings_manual: {
+        Args: { _name: string; _store_id: string }
+        Returns: undefined
+      }
       transfer_table: {
         Args: { _from: string; _to: string }
         Returns: undefined
