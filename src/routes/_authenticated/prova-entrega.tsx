@@ -89,7 +89,7 @@ function ProvaEntregaPage() {
   const load = useCallback(async () => {
     setLoadingList(true);
     const [{ data: s }, { data: st }, { data: pr }] = await Promise.all([
-      supabase.from("proof_of_delivery_settings").select("*").eq("id", 1).maybeSingle(),
+      supabase.from("proof_of_delivery_settings").select("*").eq("store_id", storeId).maybeSingle(),
       supabase.rpc("get_proof_of_delivery_stats", { _days: days } as any),
       supabase.rpc("list_delivery_proofs", { _limit: 120, _offset: 0, _only_skipped: onlySkipped } as any),
     ]);
