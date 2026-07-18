@@ -106,8 +106,8 @@ function CadastrarLojaLanding() {
             Crie sua loja online <span className="text-neon-pink">em 2 minutos</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-balance text-lg text-muted-foreground">
-            Cardápio digital, PDV, delivery e WhatsApp integrados. Sem taxa de setup, sem cartão de
-            crédito no plano grátis.
+            Cardápio digital, checkout nativo com PIX e cartão, PDV e delivery integrados. Sem taxa
+            de setup, sem cartão de crédito no plano grátis.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
