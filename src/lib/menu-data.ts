@@ -839,10 +839,11 @@ export function useDeleteCategory() {
 export function useUpdateSettings() {
   const qc = useQueryClient();
   const invalidate = useInvalidateMenu();
+  const storeId = useStoreId();
   return useMutation({
     mutationFn: async (s: SiteSettings) => {
       const { error } = await supabase.from("site_settings").upsert({
-        id: 1,
+        store_id: storeId,
         name: s.name,
         tagline: s.tagline,
         city: s.city,
@@ -900,7 +901,7 @@ export function useUpdateSettings() {
         store_lat: s.storeLat,
         store_lng: s.storeLng,
         delivery_zone_json: s.deliveryZone,
-      }, { onConflict: "id" });
+      }, { onConflict: "store_id" });
       if (error) throw error;
       // Persist PIX key via admin-only RPC (RLS-enforced)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -908,7 +909,7 @@ export function useUpdateSettings() {
       if (pixErr) throw pixErr;
     },
     onSuccess: (_data, settings) => {
-      qc.setQueryData(siteSettingsQueryOptions(MOTHER_STORE_ID).queryKey, settings);
+      qc.setQueryData(siteSettingsQueryOptions(storeId).queryKey, settings);
       invalidate();
     },
   });
