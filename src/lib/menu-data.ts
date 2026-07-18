@@ -401,12 +401,24 @@ function parseHeroImages(raw: unknown): HeroImagesConfig {
 
 
 
-export const siteSettingsQueryOptions = queryOptions({
-  queryKey: ["site_settings"],
-  queryFn: async (): Promise<SiteSettings> => {
-    // site_settings_public is a view that excludes the admin-only pix_key column.
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data, error } = await (supabase.from("site_settings_public" as any) as any).select("*").eq("id", 1).maybeSingle();
+export const siteSettingsQueryOptions = (storeId: string = MOTHER_STORE_ID) =>
+  queryOptions({
+    queryKey: ["site_settings", storeId],
+    queryFn: async (): Promise<SiteSettings> => {
+      // site_settings_public is a view that excludes the admin-only pix_key column.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data, error } = await (supabase.from("site_settings_public" as any) as any).select("*").eq("store_id", storeId).maybeSingle();
+      if (error) throw error;
+      if (!data) {
+        return {
+          name: STATIC_BRAND.name,
+          tagline: STATIC_BRAND.tagline,
+          city: STATIC_BRAND.city,
+          address: STATIC_BRAND.address,
+          hours: STATIC_BRAND.hours,
+          whatsapp: STATIC_BRAND.whatsapp,
+          whatsappDisplay: STATIC_BRAND.whatsappDisplay,
+          mapsUrl: STATIC_BRAND.mapsUrl,
     if (error) throw error;
     if (!data) {
       return {
