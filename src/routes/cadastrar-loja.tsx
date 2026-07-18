@@ -4,17 +4,17 @@ import { ArrowRight, Check, Rocket, Sparkles, Store, Zap } from "lucide-react";
 export const Route = createFileRoute("/cadastrar-loja")({
   head: () => ({
     meta: [
-      { title: "Crie sua loja online grátis — Quero Bis" },
+      { title: "Crie sua loja online grátis — Balcão Digital" },
       {
         name: "description",
         content:
-          "Cadastre sua sorveteria, doceria ou restaurante em 2 minutos. Cardápio digital, PDV, delivery e WhatsApp — tudo em um só lugar. Comece grátis.",
+          "Cadastre sua loja em 2 minutos. Cardápio digital, checkout nativo com PIX e cartão, PDV e delivery — tudo em um só lugar. Comece grátis.",
       },
-      { property: "og:title", content: "Crie sua loja online grátis — Quero Bis" },
+      { property: "og:title", content: "Crie sua loja online grátis — Balcão Digital" },
       {
         property: "og:description",
         content:
-          "Cadastre sua loja em 2 minutos. Cardápio, PDV, delivery e WhatsApp — tudo em um só lugar.",
+          "Cardápio digital, checkout nativo PIX e cartão, PDV e delivery — tudo em um só lugar.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -33,7 +33,7 @@ const PLANS = [
     features: [
       "Cardápio digital ilimitado",
       "Link exclusivo /loja/sua-marca",
-      "Pedidos por WhatsApp",
+      "Checkout nativo com PIX",
       "Até 50 pedidos/mês",
     ],
   },
@@ -46,9 +46,9 @@ const PLANS = [
     highlight: true,
     features: [
       "Pedidos ilimitados",
+      "Checkout com PIX e cartão de crédito",
       "PDV e comanda de mesa",
       "Cupons e programa de fidelidade",
-      "Automação de WhatsApp com IA",
       "Suporte prioritário",
     ],
   },
@@ -77,7 +77,7 @@ function CadastrarLojaLanding() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <Link to="/" className="flex items-center gap-2 text-lg font-bold">
             <Sparkles className="h-5 w-5 text-neon-pink" />
-            <span>Quero Bis</span>
+            <span>Balcão Digital</span>
           </Link>
           <Link
             to="/auth"
@@ -106,8 +106,8 @@ function CadastrarLojaLanding() {
             Crie sua loja online <span className="text-neon-pink">em 2 minutos</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-balance text-lg text-muted-foreground">
-            Cardápio digital, PDV, delivery e WhatsApp integrados. Sem taxa de setup, sem cartão de
-            crédito no plano grátis.
+            Cardápio digital, checkout nativo com PIX e cartão, PDV e delivery integrados. Sem taxa
+            de setup, sem cartão de crédito no plano grátis.
           </p>
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/cadastrar-loja/novo/passo-2")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Nova loja — Passo 2: Contato e Endereço | Quero Bis" },
+      { title: "Nova loja — Passo 2: Contato e Endereço | Balcão Digital" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -242,7 +242,7 @@ function WizardPasso2() {
           </Link>
           <div className="flex items-center gap-2 text-sm font-semibold">
             <Sparkles className="h-4 w-4 text-neon-pink" />
-            Quero Bis
+            Balcão Digital
           </div>
         </div>
       </header>
@@ -264,14 +264,14 @@ function WizardPasso2() {
 
         <h1 className="text-3xl font-bold">Como o cliente vai te encontrar?</h1>
         <p className="mt-2 text-muted-foreground">
-          WhatsApp de atendimento e endereço base da loja. Você ajusta depois.
+          WhatsApp para contato e suporte, e o endereço base da sua loja. Você ajusta depois.
         </p>
 
         <form onSubmit={onSubmit} className="mt-8 space-y-6">
           {/* WhatsApp */}
           <div>
             <label htmlFor="wpp" className="mb-1.5 block text-sm font-medium">
-              WhatsApp <span className="text-neon-pink">*</span>
+              WhatsApp de contato <span className="text-neon-pink">*</span>
             </label>
             <input
               id="wpp"
