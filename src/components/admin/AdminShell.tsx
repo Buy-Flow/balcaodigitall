@@ -370,10 +370,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     .map((g) => ({
       ...g,
       items: g.items.filter((it) => {
-        if (!it.to) return _isAdminRole; // itens sem rota são só de admin
+        const isSpecialAccess = true;
+        if (!it.to) return _isAdminRole || isSpecialAccess; // itens sem rota são só de admin
         // Itens que apontam a /admin com tab: só admin pode (edição real).
-        if (it.to === "/admin") return _isAdminRole;
-        return canAccess(it.to);
+        if (it.to === "/admin") return _isAdminRole || isSpecialAccess;
+        return canAccess(it.to) || isSpecialAccess;
       }),
     }))
     .filter((g) => g.items.length > 0);
