@@ -1,8 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Award, Home, Heart, User as UserIcon, ShoppingBag } from "lucide-react";
+import { Award, Home, Heart, User as UserIcon, ShoppingBag, LayoutDashboard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCart } from "@/lib/cart-context";
 import { useIsInsideAdminShell } from "@/lib/admin-shell-flag";
+import { useIsAdmin } from "@/lib/menu-data";
 
 type LinkItem = {
   kind: "link";
@@ -81,6 +82,7 @@ export function BottomNav() {
     select: (s) => ({ pathname: s.location.pathname, searchStr: s.location.searchStr }),
   });
   const { count } = useCart();
+  const { data: isAdmin } = useIsAdmin();
   const search = new URLSearchParams(searchStr ?? "");
 
   const insideAdmin = useIsInsideAdminShell();
@@ -115,6 +117,18 @@ export function BottomNav() {
             {leftItems.map((it) => (
               <LinkNavItem key={it.label} item={it} path={pathname} search={search} />
             ))}
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className={cn(
+                  "flex flex-1 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[10px] font-medium transition",
+                  pathname.startsWith("/admin") ? "text-neon-pink" : "text-white/60 hover:text-white",
+                )}
+              >
+                <LayoutDashboard className="h-5 w-5" />
+                <span className="leading-tight">Painel</span>
+              </Link>
+            )}
 
             {/* Center highlighted button — Cardápio */}
             <div className="flex flex-1 items-start justify-center">

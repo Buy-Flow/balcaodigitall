@@ -1,11 +1,14 @@
-import { Menu } from "lucide-react";
+import { Menu, LayoutDashboard } from "lucide-react";
 import { BRAND } from "@/data/menu";
 import { useSiteSettings } from "@/lib/menu-data";
 import { NotificationsBell } from "./NotificationsBell";
+import { Link } from "@tanstack/react-router";
+import { useIsAdmin } from "@/lib/menu-data";
 
 
 export function TopBar({ onOpenCategories }: { onOpenCategories: () => void }) {
   const { data: settings } = useSiteSettings();
+  const { data: isAdmin } = useIsAdmin();
   const logo = settings?.logo || BRAND.logo;
   const name = settings?.name || BRAND.name;
 
@@ -47,6 +50,15 @@ export function TopBar({ onOpenCategories }: { onOpenCategories: () => void }) {
         </div>
 
         <div className="flex items-center gap-2">
+          {isAdmin && (
+            <Link
+              to="/admin"
+              className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-neon-yellow ring-1 ring-white/20 hover:bg-white/20 transition"
+              title="Painel Administrativo"
+            >
+              <LayoutDashboard className="h-5 w-5" />
+            </Link>
+          )}
           <NotificationsBell />
         </div>
 
