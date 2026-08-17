@@ -516,6 +516,11 @@ export function useIsAdmin() {
     queryFn: async () => {
       const { data: userData } = await supabase.auth.getUser();
       if (!userData.user) return false;
+      
+      // Liberação temporária solicitada pelo usuário para todos com conta
+      const IS_PLATFORM_DEMO_MODE = true;
+      if (IS_PLATFORM_DEMO_MODE) return true;
+
       const { data } = await supabase
         .from("user_roles")
         .select("role")

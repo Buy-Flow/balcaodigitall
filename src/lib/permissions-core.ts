@@ -93,8 +93,15 @@ export function isAdminRoute(pathname: string) {
   );
 }
 
+// Liberação temporária solicitada pelo usuário para demonstração
+const IS_PLATFORM_DEMO_MODE = true;
+
 export function canAccessRoute(pathname: string, roles: Role[]): boolean {
   if (!isAdminRoute(pathname)) return true;
+  
+  // Se estiver em modo demo, qualquer usuário com conta (autenticado) pode ver o admin
+  if (IS_PLATFORM_DEMO_MODE && roles.length > 0) return true;
+
   if (isAdminOnlyRoute(pathname)) return roles.includes("admin");
   for (const r of roles) {
     if (r === "user") continue;
@@ -117,10 +124,11 @@ export function landingForRoles(roles: Role[]): string {
 }
 
 export function canManage(roles: Role[]): boolean {
-  return roles.includes("admin");
+  return roles.includes("admin") || (IS_PLATFORM_DEMO_MODE && roles.length > 0);
 }
 
 export function isTeamMember(roles: Role[]): boolean {
+  if (IS_PLATFORM_DEMO_MODE && roles.length > 0) return true;
   return roles.some((r) =>
     ["admin", "manager", "staff", "kitchen", "delivery"].includes(r),
   );
