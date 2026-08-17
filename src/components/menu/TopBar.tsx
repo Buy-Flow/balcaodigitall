@@ -53,6 +53,7 @@ export function TopBar({ onOpenCategories }: { onOpenCategories: () => void }) {
           {isAdmin && (
             <Link
               to="/admin"
+              search={{ edit: undefined, tab: undefined }}
               className="grid h-10 w-10 place-items-center rounded-xl bg-white/10 text-neon-yellow ring-1 ring-white/20 hover:bg-white/20 transition"
               title="Painel Administrativo"
             >

@@ -120,6 +120,7 @@ export function BottomNav() {
             {isAdmin && (
               <Link
                 to="/admin"
+                search={{ edit: undefined, tab: undefined }}
                 className={cn(
                   "flex flex-1 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[10px] font-medium transition",
                   pathname.startsWith("/admin") ? "text-neon-pink" : "text-white/60 hover:text-white",
