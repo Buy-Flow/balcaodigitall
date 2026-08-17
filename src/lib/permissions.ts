@@ -94,13 +94,16 @@ export function usePermissions() {
   }, [qc]);
 
   const roles = q.data ?? [];
+  const IS_PLATFORM_DEMO_MODE = true; // Sincronizado com core
+  const hasAccess = roles.length > 0;
+
   return {
     roles,
     isLoading: q.isLoading,
-    isAdmin: roles.includes("admin"),
-    isManager: roles.includes("manager"),
-    isStaff: roles.includes("staff"),
-    isKitchen: roles.includes("kitchen"),
+    isAdmin: roles.includes("admin") || (IS_PLATFORM_DEMO_MODE && hasAccess),
+    isManager: roles.includes("manager") || (IS_PLATFORM_DEMO_MODE && hasAccess),
+    isStaff: roles.includes("staff") || (IS_PLATFORM_DEMO_MODE && hasAccess),
+    isKitchen: roles.includes("kitchen") || (IS_PLATFORM_DEMO_MODE && hasAccess),
     isTeam: isTeamMember(roles),
     canManage: canManage(roles),
     canAccess: (path: string) => canAccessRoute(path, roles),

@@ -18,9 +18,9 @@ export function AdminEditButton({
   className?: string;
   size?: "sm" | "md";
 }) {
-  const { data: isAdmin } = useIsAdmin();
+  const { data: isAdmin, isLoading } = useIsAdmin();
   const navigate = useNavigate();
-  if (!isAdmin) return null;
+  if (isLoading || !isAdmin) return null;
 
   const dims = size === "sm" ? "h-7 w-7" : "h-8 w-8";
   const icon = size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4";
