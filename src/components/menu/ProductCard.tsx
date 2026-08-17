@@ -221,7 +221,7 @@ export function ProductCard({
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              navigate({ to: "/admin", search: { edit: product.id } });
+              navigate({ to: "/admin", search: { edit: product.id, tab: "products" } });
             }}
             aria-label="Editar produto no painel"
             className="absolute left-2 top-2 z-20 grid h-8 w-8 place-items-center rounded-full border border-neon-cyan/40 bg-black/50 text-neon-cyan backdrop-blur transition hover:bg-neon-cyan hover:text-black active:scale-95"

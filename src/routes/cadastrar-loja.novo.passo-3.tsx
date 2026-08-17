@@ -244,7 +244,7 @@ function WizardPasso3() {
       } else {
         toast.success("Loja criada com sucesso! Bem-vindo ao Balcão Digital 🎉");
       }
-      navigate({ to: "/admin" });
+      navigate({ to: "/admin", search: { edit: undefined, tab: undefined } });
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Não conseguimos criar sua loja. Tente novamente.";
