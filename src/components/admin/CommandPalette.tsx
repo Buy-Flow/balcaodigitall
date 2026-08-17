@@ -67,15 +67,15 @@ export function CommandPalette() {
 
   const navCommands: NavCommand[] = useMemo(
     () => [
-      { id: "dashboard", label: "Dashboard", icon: Home, action: () => navigate({ to: "/admin" }) },
+      { id: "dashboard", label: "Dashboard", icon: Home, action: () => navigate({ to: "/admin", search: { edit: undefined, tab: undefined } }) },
       { id: "rush", label: "Cozinha (Rush)", icon: ChefHat, action: () => navigate({ to: "/rush" }) },
       { id: "pdv", label: "PDV", icon: Store, action: () => navigate({ to: "/pdv" }) },
       { id: "caixa", label: "Caixa", icon: Wallet, action: () => navigate({ to: "/caixa" }) },
       { id: "mesas", label: "Mesas", icon: Grid3x3, action: () => navigate({ to: "/mesas" }) },
       { id: "entregas", label: "Entregas", icon: Truck, action: () => navigate({ to: "/entregas" }) },
       { id: "clientes", label: "Clientes", icon: Users, action: () => navigate({ to: "/clientes" }) },
-      { id: "produtos", label: "Produtos", icon: Package, action: () => navigate({ to: "/admin", search: { tab: "products" } as never }) },
-      { id: "categorias", label: "Categorias", icon: Tag, action: () => navigate({ to: "/admin", search: { tab: "categories" } as never }) },
+      { id: "produtos", label: "Produtos", icon: Package, action: () => navigate({ to: "/admin", search: { tab: "products", edit: undefined } }) },
+      { id: "categorias", label: "Categorias", icon: Tag, action: () => navigate({ to: "/admin", search: { tab: "categories", edit: undefined } }) },
       { id: "estoque", label: "Estoque", icon: Archive, action: () => navigate({ to: "/estoque" }) },
       { id: "carrinhos", label: "Carrinhos abandonados", icon: ShoppingCart, action: () => navigate({ to: "/carrinhos" }) },
       { id: "avaliacoes", label: "Avaliações", icon: Star, action: () => navigate({ to: "/avaliacoes" }) },

@@ -368,6 +368,7 @@ export function OrdersPanelPro() {
                   key={r.id}
                   to="/pagamento/$orderId"
                   params={{ orderId: r.id }}
+                  search={{ m: "pix" }}
                   className="flex items-center justify-between rounded-xl bg-black/40 px-3 py-2 text-xs hover:bg-black/60"
                 >
                   <div className="min-w-0">
@@ -819,6 +820,7 @@ function OrderCard({
             <Link
               to="/pagamento/$orderId"
               params={{ orderId: o.id }}
+              search={{ m: "pix" }}
               className="rounded-full bg-neon-yellow px-2.5 py-1 text-[10px] font-black text-[oklch(0.18_0.11_305)]"
             >
               Pagar agora
