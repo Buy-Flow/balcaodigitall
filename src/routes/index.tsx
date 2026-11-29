@@ -135,9 +135,9 @@ export function Content() {
       requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
     };
     const run = () => {
-      import("@/components/menu/ProductModal");
-      import("@/components/menu/CustomProductBuilder");
-      import("@/components/menu/CheckoutSheet");
+      void import("@/components/menu/ProductModal").catch(() => {});
+      void import("@/components/menu/CustomProductBuilder").catch(() => {});
+      void import("@/components/menu/CheckoutSheet").catch(() => {});
     };
     if (w.requestIdleCallback) w.requestIdleCallback(run, { timeout: 2500 });
     else setTimeout(run, 1500);
@@ -175,7 +175,7 @@ export function Content() {
     params.delete("produto");
     const nextSearch = params.toString();
     window.history.replaceState(
-      null,
+      window.history.state,
       "",
       window.location.pathname + (nextSearch ? `?${nextSearch}` : "") + window.location.hash,
     );
