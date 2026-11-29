@@ -13,7 +13,13 @@ export function Hero({
   const { data: settings } = useSiteSettings();
   // Fall back to defaults so side illustrations never disappear during
   // first paint / hydration (before the settings query resolves).
-  const heroImages = heroImagesOverride ?? settings?.heroImages ?? DEFAULT_HERO_IMAGES;
+  const configured = heroImagesOverride ?? settings?.heroImages;
+  const resolveSide = (side: "left" | "right") => {
+    const fallback = DEFAULT_HERO_IMAGES[side];
+    const value = configured?.[side];
+    return { ...fallback, ...value, url: value?.url || fallback.url, offsetX: Number.isFinite(value?.offsetX) ? value!.offsetX : fallback.offsetX, offsetY: Number.isFinite(value?.offsetY) ? value!.offsetY : fallback.offsetY, scale: Number.isFinite(value?.scale) && value!.scale > 0 ? value!.scale : fallback.scale };
+  };
+  const heroImages = { left: resolveSide("left"), right: resolveSide("right") };
 
   return (
     <section className="relative overflow-x-clip px-4 pb-0 pt-2">
@@ -54,6 +60,11 @@ export function Hero({
         {heroImages?.left?.url && (
           <img
             src={heroImages.left.url}
+            onError={(event) => {
+              const img = event.currentTarget;
+              const fallback = DEFAULT_HERO_IMAGES.left.url;
+              if (img.getAttribute("src") !== fallback) img.src = fallback;
+            }}
             alt=""
             decoding="async"
             fetchPriority="high"
@@ -70,6 +81,11 @@ export function Hero({
         {heroImages?.right?.url && (
           <img
             src={heroImages.right.url}
+            onError={(event) => {
+              const img = event.currentTarget;
+              const fallback = DEFAULT_HERO_IMAGES.right.url;
+              if (img.getAttribute("src") !== fallback) img.src = fallback;
+            }}
             alt=""
             decoding="async"
             fetchPriority="high"
