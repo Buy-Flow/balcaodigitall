@@ -239,7 +239,7 @@ function RootComponent() {
     let cancelled = false;
     import("@/lib/register-sw").then(({ registerServiceWorker }) => {
       if (!cancelled) registerServiceWorker();
-    });
+    }).catch((error) => console.warn("Service worker unavailable", error));
     return () => {
       cancelled = true;
     };
@@ -263,11 +263,15 @@ function RootComponent() {
         // Só invalida quando a identidade REALMENTE mudou (login/logout/troca de conta).
         if (nextUserId === lastUserId && event !== "USER_UPDATED") return;
         lastUserId = nextUserId;
-        router.invalidate();
-        if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
+        // Defer auth-dependent queries until Supabase releases its auth lock.
+        setTimeout(() => {
+          if (!mounted) return;
+          void router.invalidate().catch((error) => console.warn("Route refresh failed", error));
+          void queryClient.invalidateQueries().catch((error) => console.warn("Query refresh failed", error));
+        }, 0);
       });
       (window as unknown as { __sbUnsub?: () => void }).__sbUnsub = () => sub.subscription.unsubscribe();
-    });
+    }).catch((error) => console.warn("Auth initialization failed", error));
     return () => {
       mounted = false;
       (window as unknown as { __sbUnsub?: () => void }).__sbUnsub?.();
