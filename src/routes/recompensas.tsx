@@ -115,7 +115,7 @@ function RecompensasPage() {
 
   const tiers = useLoyaltyTiers();
   const currentTier = status?.tier ?? "bronze";
-  const meta = TIER_META[currentTier];
+  const meta = (TIER_META[currentTier] ?? TIER_META.bronze);
   const current = status?.current ?? 0;
   const GOAL = tiers?.[currentTier]?.redeem_cost ?? 10;
   const pct = Math.min(100, (current / GOAL) * 100);
@@ -252,7 +252,7 @@ function RecompensasPage() {
                   <div className="text-[10px] font-black uppercase tracking-wider text-white/60">Próximo nível</div>
                   <div className="text-sm font-bold text-white">
                     Faltam <span className="text-neon-cyan">{status.stampsToNext} selos</span> para{" "}
-                    <span className={TIER_META[status.nextTier].text}>{TIER_META[status.nextTier].label}</span>
+                    <span className={(TIER_META[status.nextTier] ?? TIER_META.bronze).text}>{(TIER_META[status.nextTier] ?? TIER_META.bronze).label}</span>
                   </div>
                 </div>
                 <TierBadge tier={status.nextTier} size="sm" showLabel={false} />
