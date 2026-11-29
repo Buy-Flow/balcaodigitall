@@ -181,6 +181,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const applyRemote = (remote: CartItem[], toastLabel = "Carrinho sincronizado") => {
     // Só adota se realmente diferente do estado atual — evita re-render em loop.
+    if (!Array.isArray(remote) || remote.some((item) => !item || typeof item.uid !== "string" || !Number.isFinite(item.quantity) || !Number.isFinite(item.unitPrice) || !Array.isArray(item.extras) || !Array.isArray(item.removed))) {
+      console.warn("Invalid remote cart ignored");
+      return;
+    }
     const current = JSON.stringify(items);
     const next = JSON.stringify(remote);
     if (current === next) return;
