@@ -58,7 +58,8 @@ const CART_KEY = "querobis:cart";
 function loadCart(): CartItem[] {
   if (typeof window === "undefined") return [];
   try {
-    return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    const value: unknown = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(value) ? value.filter((item) => item && typeof item.uid === "string" && Number.isFinite(item.quantity) && Number.isFinite(item.unitPrice) && Array.isArray(item.extras) && Array.isArray(item.removed)) : [];
   } catch (e) {
     logSilent("cart:persist", e);
     return [];
@@ -93,10 +94,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
     lastPersistedRef.current = loaded;
     setHydrated(true);
     // auto-resume checkout after login
-    if (sessionStorage.getItem("querobis:resume_checkout") === "1") {
-      sessionStorage.removeItem("querobis:resume_checkout");
-      setTimeout(() => setCheckoutOpen(true), 300);
-    }
+    try {
+      if (sessionStorage.getItem("querobis:resume_checkout") === "1") {
+        sessionStorage.removeItem("querobis:resume_checkout");
+        const timer = setTimeout(() => setCheckoutOpen(true), 300);
+        return () => clearTimeout(timer);
+      }
+    } catch (e) { logSilent("cart:resume", e); }
   }, []);
 
   // Cross-tab convergence: adopt another tab's cart when localStorage changes.
@@ -108,6 +112,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (e.key !== CART_KEY) return;
       try {
         const next: CartItem[] = e.newValue ? JSON.parse(e.newValue) : [];
+        if (!Array.isArray(next) || next.some((item) => !item || typeof item.uid !== "string" || !Number.isFinite(item.quantity) || !Number.isFinite(item.unitPrice) || !Array.isArray(item.extras) || !Array.isArray(item.removed))) return;
         skipPersistRef.current = true;
         setItems(next);
       } catch (err) {
@@ -159,7 +164,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Track logged-in user for abandoned cart sync
   const [userId, setUserId] = useState<string | null>(null);
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null));
+    supabase.auth.getUser().then(({ data }) => setUserId(data.user?.id ?? null)).catch((e) => logSilent("cart:auth", e));
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
       setUserId(s?.user?.id ?? null);
     });
