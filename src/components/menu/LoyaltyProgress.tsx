@@ -86,7 +86,7 @@ export function LoyaltyProgress() {
   const pct = Math.min(100, (status.current / GOAL) * 100);
   const remaining = Math.max(0, GOAL - status.current);
   const complete = status.activeCoupons > 0;
-  const meta = TIER_META[status.tier];
+  const meta = (TIER_META[status.tier] ?? TIER_META.bronze);
 
   return (
     <section className="relative z-30 mt-3 px-4">
@@ -140,7 +140,7 @@ export function LoyaltyProgress() {
             <TrendingUp className="h-3 w-3 shrink-0 text-neon-cyan" />
             <span className="truncate">
               <b className="text-white">{status.stampsToNext}</b> selos para{" "}
-              <b className={TIER_META[status.nextTier].text}>{TIER_META[status.nextTier].label}</b>
+              <b className={(TIER_META[status.nextTier] ?? TIER_META.bronze).text}>{(TIER_META[status.nextTier] ?? TIER_META.bronze).label}</b>
             </span>
           </div>
         ) : !status.nextTier ? (
