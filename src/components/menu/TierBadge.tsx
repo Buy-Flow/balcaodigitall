@@ -98,7 +98,7 @@ export function TierBadge({
   showLabel?: boolean;
   className?: string;
 }) {
-  const meta = TIER_META[tier];
+  const meta = TIER_META[tier] ?? TIER_META.bronze;
   const dims = size === "sm" ? "h-8 w-8" : size === "lg" ? "h-16 w-16" : "h-11 w-11";
   const textSize = size === "sm" ? "text-[10px]" : size === "lg" ? "text-sm" : "text-[11px]";
   return (
