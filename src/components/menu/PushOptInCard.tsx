@@ -34,7 +34,7 @@ export function PushOptInCard() {
         setIosBlock(true);
       }
       setVisible(true);
-    })();
+    })().catch((error) => console.warn("Push initialization unavailable", error));
     return () => {
       cancelled = true;
     };
@@ -64,7 +64,7 @@ export function PushOptInCard() {
   }
 
   function handleDismiss() {
-    localStorage.setItem(DISMISS_KEY, "1");
+    try { localStorage.setItem(DISMISS_KEY, "1"); } catch { /* optional preference */ }
     setVisible(false);
   }
 
