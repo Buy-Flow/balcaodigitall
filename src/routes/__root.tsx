@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
@@ -39,7 +39,7 @@ function NotFoundComponent() {
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Voltar ao cardápio
           </Link>
         </div>
       </div>
@@ -50,6 +50,13 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const [diagnostic, setDiagnostic] = useState(false);
+  const [details, setDetails] = useState("");
+  useEffect(() => {
+    setDiagnostic(new URLSearchParams(window.location.search).get("debug") === "1");
+    const message = `${error?.name ?? "Error"}: ${error?.message ?? String(error)}\n${error?.stack ?? ""}`;
+    setDetails(message.replace(/https?:\/\/[^\s)]+/g, (url) => { try { const u = new URL(url); return u.origin + u.pathname; } catch { return "[URL]"; } }).replace(/Bearer\s+[^\s]+/gi, "Bearer [redacted]").replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, "[token redacted]").slice(0, 6000));
+  }, [error]);
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -58,20 +65,21 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          Não foi possível carregar esta página
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Ocorreu um erro inesperado. Tente novamente ou volte ao cardápio.
         </p>
+        <p className="mt-3 text-xs text-muted-foreground">Versão: QB-DIAG-20261129-01</p>
+        {diagnostic && <div className="mt-4 text-left"><pre className="max-h-80 overflow-auto whitespace-pre-wrap break-all rounded-lg border p-3 text-xs">{details}</pre><button className="mt-2 rounded border px-3 py-2 text-sm" onClick={() => { void navigator.clipboard?.writeText(details).catch(() => {}); }}>Copiar diagnóstico</button></div>}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
-              router.invalidate();
-              reset();
+              void router.invalidate().then(() => reset()).catch(() => window.location.reload());
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            Tentar novamente
           </button>
           <a
             href="/"
