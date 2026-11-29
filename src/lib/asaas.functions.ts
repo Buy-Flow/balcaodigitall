@@ -48,8 +48,8 @@ export const createAsaasPixForOrder = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error || !order) throw new Error("Pedido não encontrado");
     await assertOrderAccess(context.supabase, order.user_id, context.userId);
-
-
+    const { deriveCheckoutAmount } = await import("@/lib/checkout-amount.server");
+    const chargeAmount = await deriveCheckoutAmount(supabaseAdmin, order.id);
     const customer = await resolveOrCreateAsaasCustomer({
       userId: order.user_id ?? null,
       name: data.customer.name || order.customer_name || "Cliente",
@@ -60,7 +60,7 @@ export const createAsaasPixForOrder = createServerFn({ method: "POST" })
 
     const { payment, qr } = await createPixCharge({
       customerId: customer.id,
-      value: Number(order.total),
+      value: chargeAmount,
       externalReference: order.id,
       description: data.description ?? `Pedido ${order.id.slice(0, 8)}`,
     });
@@ -134,6 +134,9 @@ export const createAsaasCardForOrder = createServerFn({ method: "POST" })
     if (error || !order) throw new Error("Pedido não encontrado");
     await assertOrderAccess(context.supabase, order.user_id, context.userId);
 
+    const { deriveCheckoutAmount } = await import("@/lib/checkout-amount.server");
+    const chargeAmount = await deriveCheckoutAmount(supabaseAdmin, order.id);
+
     const customer = await resolveOrCreateAsaasCustomer({
       userId: order.user_id ?? null,
       name: data.customer.name,
@@ -174,7 +177,7 @@ export const createAsaasCardForOrder = createServerFn({ method: "POST" })
 
     const charge = await createCardCharge({
       customerId: customer.id,
-      value: Number(order.total),
+      value: chargeAmount,
       externalReference: order.id,
       description: `Pedido ${order.id.slice(0, 8)}`,
       installmentCount: data.installmentCount,
@@ -336,6 +339,8 @@ export const createAsaasCheckoutForOrder = createServerFn({ method: "POST" })
     await assertOrderAccess(context.supabase, order.user_id, context.userId);
 
     const shortId = order.id.slice(0, 8);
+    const { deriveCheckoutAmount } = await import("@/lib/checkout-amount.server");
+    const chargeAmount = await deriveCheckoutAmount(supabaseAdmin, order.id);
     const origin = data.origin.replace(/\/+$/, "");
     const successUrl = `${origin}/pagamento/${order.id}?checkout=success`;
     const cancelUrl = `${origin}/pagamento/${order.id}?checkout=cancel`;
@@ -377,7 +382,7 @@ export const createAsaasCheckoutForOrder = createServerFn({ method: "POST" })
     }
 
     const session = await createCheckoutSession({
-      value: Number(order.total),
+      value: chargeAmount,
       externalReference: order.id,
       description: `Pedido ${shortId}`,
       successUrl,

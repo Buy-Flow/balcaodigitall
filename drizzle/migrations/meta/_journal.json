@@ -8,6 +8,13 @@
       "when": 1795956039999,
       "tag": "0000_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795968370270,
+      "tag": "0001_secure_selected_checkout_rewards_and_sales",
+      "breakpoints": true
     }
   ]
 }

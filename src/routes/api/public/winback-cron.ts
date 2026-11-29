@@ -2,18 +2,13 @@
 // Fires runWinback when local time matches the configured schedule.
 
 import { createFileRoute } from "@tanstack/react-router";
+import { isAuthorizedCronRequest } from "@/lib/cron-auth";
 
 export const Route = createFileRoute("/api/public/winback-cron")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const expected = process.env.CRON_SHARED_SECRET;
-        const anon = process.env.SUPABASE_PUBLISHABLE_KEY;
-        const providedSecret = request.headers.get("x-cron-secret") ?? request.headers.get("x-cron-key");
-        const providedApiKey = request.headers.get("apikey");
-        const okSecret = !!expected && !!providedSecret && providedSecret === expected;
-        const okApiKey = !!anon && !!providedApiKey && providedApiKey === anon;
-        if (!okSecret && !okApiKey) {
+        if (!isAuthorizedCronRequest(request.headers, process.env['CRON_SHARED_SECRET'])) {
           return new Response("Unauthorized", { status: 401 });
         }
         try {
